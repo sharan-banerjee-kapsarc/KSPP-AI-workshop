@@ -112,13 +112,13 @@
 <header>
   <div class="wrap">
     <div class="kicker">KSPP AI Workshop &middot; Prompt cards</div>
-    <h1>Activity 1: plan the briefing &middot; Activity 2: source race</h1>
+    <h1>Plan the briefing &middot; Source race &middot; Four audits</h1>
     <div class="q" id="question"></div>
   </div>
 </header>
 <nav aria-label="Sections"><div class="wrap">
   <a href="#reader">A1 &middot; Reader</a><a href="#prompts">A1 &middot; Prompts</a><a href="#steps">A1 &middot; Steps</a>
-  <a href="#race">A2 &middot; Source race</a><a href="#slides">Slides</a><a href="#cheat">Cheat sheet</a>
+  <a href="#race">A2 &middot; Source race</a><a href="#audit">A3 &middot; Audit</a><a href="#slides">Slides</a><a href="#cheat">Cheat sheet</a>
 </div></nav>
 
 <main class="wrap">
@@ -163,6 +163,23 @@
     </div>
   </section>
 
+  <section id="audit">
+    <h2>Activity 3 &middot; Four fact-check audits</h2>
+    <p class="lead">Use the row you raced in Activity 2. The Driver asks for a short briefing paragraph; your table
+      audits every claim with its letter. <b id="assign"></b></p>
+    <div class="steps" id="a3steps"></div>
+    <table class="roles" id="a3roles"></table>
+    <div class="cards" style="margin-top:16px" id="card4box"></div>
+    <table class="cheat" style="margin-top:18px"><thead><tr><th>Audit</th><th>Anchor</th><th>Where</th>
+      <th>Look for</th></tr></thead><tbody id="auditrows"></tbody></table>
+    <div class="cards two" style="margin-top:18px">
+      <div class="card"><div class="top"><span class="tag">Mark every claim</span></div>
+        <ul class="score" id="verdicts"></ul></div>
+      <div class="card"><div class="top"><span class="tag">Next time: add to the prompt</span></div>
+        <ul class="score" id="prevent"></ul></div>
+    </div>
+  </section>
+
   <section id="slides">
     <h2>Slides</h2>
     <p class="lead">Tap a slide to open it full size.</p>
@@ -179,11 +196,11 @@
 <footer><div class="wrap">
   KSPP AI Workshop &middot; What AI can and cannot do for policy research.
   Research-tool material adapted from S. M. Sirin, <i>AI-Research 101</i> (2026).
-  Prompting material adapted from Mar&scaron;&aacute;l &amp; Hatipoglu, <i>Generative AI for Evidence-Based Oil Markets</i> (KAPSARC, 2026).
+  Prompting and verification material adapted from Mar&scaron;&aacute;l &amp; Hatipoglu, <i>Generative AI for Evidence-Based Oil Markets</i> (KAPSARC, 2026).
 </div></footer>
 
 <script>
-const DATA = {"question": "What impact has the West-Asia war had on the GCC economy?", "readers": ["Central bank", "Foreign investor", "Shipping and logistics firm", "Ministry of labour"], "steps": [["Run your prompt; read the output.", 3], ["Compare: could a stranger check it?", 3], ["Agree up to 5 rows: question, data, source.", 3]], "roles": [["Driver", "The plain question, exactly as written.", "Our baseline: what a vague prompt gives you."], ["Checker", "Card 1: Fill in the brief.", "The five parts, written for your reader."], ["Reporter", "Card 2: Let the AI interview you.", "It asks, then writes the prompt."], ["Fourth member", "Card 1 in a different chatbot.", "A second plan to compare with the Checker's."]], "driver": {"id": "driver", "role": "Driver", "title": "Driver: the plain question", "text": "What impact has the West-Asia war had on the GCC economy?"}, "cards": [{"id": "card1", "role": "Checker", "title": "Card 1: Fill in the brief", "lines": [["Role", ["You are an analyst preparing a briefing for ", {"blank": "reader", "hint": "your reader"}, "."]], ["Task", ["Do not answer yet. List the sub-questions this briefing must answer about “What impact has the West-Asia war had on the GCC economy?”, and the data needed for each."]], ["Context", [{"blank": "context", "hint": "which war, dates, countries, channels, baseline"}]], ["Output", ["One table: sub-question | data needed | source. Max ", {"blank": "rows", "hint": "5"}, " rows, ", {"blank": "words", "hint": "12"}, " words per cell."]], ["Guardrails", ["No numbers. If unsure, write “To verify”. Neutral language."]]]}, {"id": "card2", "role": "Reporter", "title": "Card 2: Let the AI interview you", "lines": [[null, ["I am preparing a briefing for ", {"blank": "reader", "hint": "your reader"}, " on the impact of the West-Asia war on the GCC economy."]], [null, ["Ask me up to 3 questions, one at a time."]], [null, ["Then write a five-part prompt (Role, Task, Context, Output, Guardrails) for the PLAN of this briefing, not the answer."]]], "then": "Run the prompt it writes in a new chat."}], "card2_then": "Run the prompt it writes in a new chat.", "slides": [{"src": "slides/activity-1-setup.png", "caption": "Slide 13 · Activity 1: your reader and who runs what"}, {"src": "slides/activity-1-live.png", "caption": "Slide 14 · Activity 1 live: run, compare, agree"}, {"src": "slides/prompting-cheat-sheet.png", "caption": "Slide 16 · Prompting cheat sheet"}, {"src": "slides/activity-2-setup.png", "caption": "Slide 21 · Activity 2: source race"}, {"src": "slides/activity-2-live.png", "caption": "Slide 22 · Activity 2 live: race, score, pick"}], "cheatsheet": [["Instruct, don't complete", "A bare phrase gets continued; an instruction gets done.", "“Classify as positive, neutral or negative: <text>”"], ["Five-part brief", "Role, task, context, output, guardrails.", "See Card 1"], ["Plan first", "Ask for the plan, not the answer.", "“Do not answer yet. List the sub-questions…”"], ["Show examples", "Two labelled examples teach it your categories.", "“'Tanker premiums rise' → shipping and trade”"], ["Ask me first", "It asks clarifying questions before answering.", "“Ask me up to 5 questions first.”"], ["Let the AI write the prompt", "It drafts the prompt; you review and run it.", "“Write a prompt that… Ask me what you need first.”"], ["Neutral framing", "Removes your view; models tend to agree with you.", "“What impact, positive or negative, has the war had?”"]], "a2steps": [["Race: each lane finds one source for your row.", 5], ["Score each source: recent, open, on point.", 2], ["Pick the winner; add it to your plan.", 1]], "lanes": [["Chatbot", "ChatGPT · Claude · Gemini", "Paste Card 3, with your row's sub-question filled in."], ["Papers", "Google Scholar · Consensus", "Google Scholar: type your row's key words, then click “Since 2026” on the left. Or ask Consensus your row as a question."], ["Data and reports", "PortWatch · JODI-Oil · IMF · central banks", "Shipping: PortWatch, Strait of Hormuz. Oil: JODI-Oil. Budgets and non-oil: the IMF country page or a central bank's statistics."], ["Fourth person", "A second chatbot", "Card 3 in a different chatbot."]], "card3": {"id": "card3", "role": "Driver", "title": "Card 3: Ask the chatbot for sources", "lines": [[null, ["Our briefing asks: ", {"blank": "row", "hint": "the sub-question in your chosen row"}]], [null, ["Scope: the six GCC economies; the war that began on 28 February 2026 and what followed."]], [null, ["List the 3 most recent sources that answer this. For each give the title, publisher, date and a link."]], [null, ["Do not summarise the findings. If you are not sure a source exists, write “Not sure it exists”."]]]}, "places": [["IMF PortWatch", "portwatch.imf.org", "Ship transits through Hormuz, Bab el-Mandeb and other chokepoints"], ["JODI-Oil", "jodidata.org", "Monthly oil production, exports and stocks by country"], ["IMF", "imf.org", "Regional Economic Outlook, Article IV reports, country pages"], ["Central banks and statistics offices", "", "Monthly bulletins: trade, tourism, PMI, government finance"], ["Google Scholar", "scholar.google.com", "Papers; click “Since 2026” on the left to see the newest"], ["Consensus", "consensus.app", "Papers, searched with a plain-English question (free tier)"]], "scorecard": [["Recent", "What is the latest date it covers?"], ["Open", "Does it open with no login or paywall?"], ["On point", "Does it answer your row, not just the topic?"]], "winner": "The source with the most ticks wins. Tie? The more recent one."};
+const DATA = {"question": "What impact has the West-Asia war had on the GCC economy?", "readers": ["Central bank", "Foreign investor", "Shipping and logistics firm", "Ministry of labour"], "steps": [["Run your prompt; read the output.", 3], ["Compare: could a stranger check it?", 3], ["Agree up to 5 rows: question, data, source.", 3]], "roles": [["Driver", "The plain question, exactly as written.", "Our baseline: what a vague prompt gives you."], ["Checker", "Card 1: Fill in the brief.", "The five parts, written for your reader."], ["Reporter", "Card 2: Let the AI interview you.", "It asks, then writes the prompt."], ["Fourth member", "Card 1 in a different chatbot.", "A second plan to compare with the Checker's."]], "driver": {"id": "driver", "role": "Driver", "title": "Driver: the plain question", "text": "What impact has the West-Asia war had on the GCC economy?"}, "cards": [{"id": "card1", "role": "Checker", "title": "Card 1: Fill in the brief", "lines": [["Role", ["You are an analyst preparing a briefing for ", {"blank": "reader", "hint": "your reader"}, "."]], ["Task", ["Do not answer yet. List the sub-questions this briefing must answer about “What impact has the West-Asia war had on the GCC economy?”, and the data needed for each."]], ["Context", [{"blank": "context", "hint": "which war, dates, countries, channels, baseline"}]], ["Output", ["One table: sub-question | data needed | source. Max ", {"blank": "rows", "hint": "5"}, " rows, ", {"blank": "words", "hint": "12"}, " words per cell."]], ["Guardrails", ["No numbers. If unsure, write “To verify”. Neutral language."]]]}, {"id": "card2", "role": "Reporter", "title": "Card 2: Let the AI interview you", "lines": [[null, ["I am preparing a briefing for ", {"blank": "reader", "hint": "your reader"}, " on the impact of the West-Asia war on the GCC economy."]], [null, ["Ask me up to 3 questions, one at a time."]], [null, ["Then write a five-part prompt (Role, Task, Context, Output, Guardrails) for the PLAN of this briefing, not the answer."]]], "then": "Run the prompt it writes in a new chat."}], "card2_then": "Run the prompt it writes in a new chat.", "slides": [{"src": "slides/activity-1-setup.png", "caption": "Slide 13 · Activity 1: your reader and who runs what"}, {"src": "slides/activity-1-live.png", "caption": "Slide 14 · Activity 1 live: run, compare, agree"}, {"src": "slides/prompting-cheat-sheet.png", "caption": "Slide 16 · Prompting cheat sheet"}, {"src": "slides/activity-2-setup.png", "caption": "Slide 21 · Activity 2: source race"}, {"src": "slides/activity-2-live.png", "caption": "Slide 22 · Activity 2 live: race, score, pick"}, {"src": "slides/activity-3-setup.png", "caption": "Slide 34 · Activity 3: four fact-check audits"}, {"src": "slides/activity-3-live.png", "caption": "Slide 35 · Activity 3 live: paste, audit, mark"}], "cheatsheet": [["Instruct, don't complete", "A bare phrase gets continued; an instruction gets done.", "“Classify as positive, neutral or negative: <text>”"], ["Five-part brief", "Role, task, context, output, guardrails.", "See Card 1"], ["Plan first", "Ask for the plan, not the answer.", "“Do not answer yet. List the sub-questions…”"], ["Show examples", "Two labelled examples teach it your categories.", "“'Tanker premiums rise' → shipping and trade”"], ["Ask me first", "It asks clarifying questions before answering.", "“Ask me up to 5 questions first.”"], ["Let the AI write the prompt", "It drafts the prompt; you review and run it.", "“Write a prompt that… Ask me what you need first.”"], ["Neutral framing", "Removes your view; models tend to agree with you.", "“What impact, positive or negative, has the war had?”"]], "a2steps": [["Race: each lane finds one source for your row.", 5], ["Score each source: recent, open, on point.", 2], ["Pick the winner; add it to your plan.", 1]], "lanes": [["Chatbot", "ChatGPT · Claude · Gemini", "Paste Card 3, with your row's sub-question filled in."], ["Papers", "Google Scholar · Consensus", "Google Scholar: type your row's key words, then click “Since 2026” on the left. Or ask Consensus your row as a question."], ["Data and reports", "PortWatch · JODI-Oil · IMF · central banks", "Shipping: PortWatch, Strait of Hormuz. Oil: JODI-Oil. Budgets and non-oil: the IMF country page or a central bank's statistics."], ["Fourth person", "A second chatbot", "Card 3 in a different chatbot."]], "card3": {"id": "card3", "role": "Driver", "title": "Card 3: Ask the chatbot for sources", "lines": [[null, ["Our briefing asks: ", {"blank": "row", "hint": "the sub-question in your chosen row"}]], [null, ["Scope: the six GCC economies; the war that began on 28 February 2026 and what followed."]], [null, ["List the 3 most recent sources that answer this. For each give the title, publisher, date and a link."]], [null, ["Do not summarise the findings. If you are not sure a source exists, write “Not sure it exists”."]]]}, "places": [["IMF PortWatch", "portwatch.imf.org", "Ship transits through Hormuz, Bab el-Mandeb and other chokepoints"], ["JODI-Oil", "jodidata.org", "Monthly oil production, exports and stocks by country"], ["IMF", "imf.org", "Regional Economic Outlook, Article IV reports, country pages"], ["Central banks and statistics offices", "", "Monthly bulletins: trade, tourism, PMI, government finance"], ["Google Scholar", "scholar.google.com", "Papers; click “Since 2026” on the left to see the newest"], ["Consensus", "consensus.app", "Papers, searched with a plain-English question (free tier)"]], "scorecard": [["Recent", "What is the latest date it covers?"], ["Open", "Does it open with no login or paywall?"], ["On point", "Does it answer your row, not just the topic?"]], "winner": "The source with the most ticks wins. Tie? The more recent one.", "a3steps": [["Paste Card 4; number every claim.", 2], ["Run your audit on each claim.", 5], ["Mark each claim; pick one finding.", 1]], "a3roles": [["Driver", "Pastes Card 4. For audit D, runs it again in a new chat or another chatbot."], ["Checker", "Runs the audit on each claim, with the source or data open."], ["Reporter", "Keeps the verdict sheet and picks the one finding to report."]], "assign": "Tables take A, B, C, D in turn. Finished early? Take the next letter.", "card4": {"id": "card4", "role": "Driver", "title": "Card 4: Ask for a briefing paragraph", "lines": [[null, ["Our briefing asks: ", {"blank": "row", "hint": "the sub-question in your plan row"}]], [null, ["Scope: the six GCC economies; the war that began on 28 February 2026 and what followed."]], [null, ["Write one paragraph of about 120 words that answers this for a policy reader."]], [null, ["Include three numbers, each with its date and source, and cite two sources with links."]]]}, "audits": [["A", "Exists", "Does the source exist?", "The source itself", "Google Scholar or doi.org: search the exact title. Or click the link.", "Same title, authors, year and publisher? Does the link open that document?"], ["B", "Says that", "Does the source say that?", "The original document", "Open the source. Ctrl+F the number or a key word.", "Is the claim there, with that number, for that country and date?"], ["C", "Number", "Is the number right?", "The data", "JODI-Oil, IMF PortWatch, IMF data, a central bank's statistics.", "Units (crude or total oil? per day or in total?), the date, and redo any sum."], ["D", "Ask again", "Does it hold when asked again?", "A second, independent answer", "A new chat, or a different chatbot: paste the same Card 4.", "Same numbers and sources? Different: mark it Unsupported. Same: still not proof."]], "verdicts": [["Confirmed", "the anchor backs it"], ["Wrong", "the anchor contradicts it"], ["Unsupported", "you could not find it, or the answers disagree"]], "prevent": [["Fence your input", "Use ONLY the text inside <report> … <\/report>. Do not add outside knowledge."], ["Flag the gap", "If the information is not in the source, write “VERIFY – not in source”."], ["Quote first", "Quote the sentences you rely on, then answer."]]};
 const LETTER = {Role:"R", Task:"T", Context:"C", Output:"O", Guardrails:"G"};
 const state = JSON.parse(localStorage.getItem("kspp-a1") || "{}");
 state.fills = state.fills || {};
@@ -302,8 +319,7 @@ DATA.a2steps.forEach(([t, m], i) => a2.append(el("div", {class: "step"},
 const lanes = document.getElementById("lanes");
 DATA.lanes.forEach(([lane, ex, act]) =>
   lanes.append(el("tr", {}, el("td", {text: lane}), el("td", {class: "why", text: ex}), el("td", {text: act}))));
-(() => {
-  const card = DATA.card3;
+function plainCard(card, tag, boxId) {
   const btn = el("button", {class: "copy", type: "button", text: "Copy prompt"});
   const warn = el("p", {class: "warn", "aria-live": "polite"});
   const prompt = el("div", {class: "prompt"});
@@ -313,16 +329,36 @@ DATA.lanes.forEach(([lane, ex, act]) =>
     prompt.append(p);
   });
   const box = el("div", {class: "card", id: card.id},
-    el("div", {class: "top"}, el("span", {class: "tag", text: "Chatbot lane · " + card.title}), btn), prompt, warn);
+    el("div", {class: "top"}, el("span", {class: "tag", text: tag + " · " + card.title}), btn), prompt, warn);
   btn.addEventListener("click", () => { const r = cardText(card); copyText(r.text, btn, warn, r.missing); });
-  document.getElementById("card3box").append(box);
-})();
+  document.getElementById(boxId).append(box);
+}
+plainCard(DATA.card3, "Chatbot lane", "card3box");
 const places = document.getElementById("places");
 DATA.places.forEach(([name, url, what]) => places.append(el("li", {},
   url ? el("a", {href: "https://" + url, target: "_blank", rel: "noopener", text: name}) : el("b", {text: name}),
   " " + (url ? "(" + url + ")" : "(search for it)") + ": " + what)));
 const score = document.getElementById("score");
 DATA.scorecard.forEach(([t, q]) => score.append(el("li", {}, "☐ ", el("b", {text: t + ": "}), q)));
+
+// Activity 3
+document.getElementById("assign").textContent = DATA.assign;
+const a3 = document.getElementById("a3steps");
+DATA.a3steps.forEach(([t, m], i) => a3.append(el("div", {class: "step"},
+  el("span", {class: "n", text: String(i + 1)}), el("span", {class: "t", text: t}),
+  el("span", {class: "pill", text: m + " MIN"}))));
+const a3r = document.getElementById("a3roles");
+DATA.a3roles.forEach(([who, job]) => a3r.append(el("tr", {}, el("td", {text: who}), el("td", {text: job}))));
+plainCard(DATA.card4, "Driver", "card4box");
+const ar = document.getElementById("auditrows");
+DATA.audits.forEach(([l, n, q, a, wh, lk]) => ar.append(el("tr", {},
+  el("td", {text: l + " · " + n}), el("td", {}, el("b", {text: q + " "}), a), el("td", {text: wh}),
+  el("td", {text: lk}))));
+const MARK = {Confirmed: "✓", Wrong: "✗", Unsupported: "?"};
+const vd = document.getElementById("verdicts");
+DATA.verdicts.forEach(([v, m]) => vd.append(el("li", {}, (MARK[v] || "") + " ", el("b", {text: v + ": "}), m)));
+const pv = document.getElementById("prevent");
+DATA.prevent.forEach(([r, a]) => pv.append(el("li", {}, el("b", {text: r + ": "}), el("i", {text: a}))));
 save();
 
 // slides
