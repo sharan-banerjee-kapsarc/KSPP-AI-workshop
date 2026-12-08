@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KSPP AI Workshop &middot; Activity 1 prompt cards</title>
+<meta name="description" content="Copy-paste prompt cards for Activity 1 of the KSPP AI Workshop.">
+<style>
+  :root{
+    --navy:#0E2F44; --teal:#1F7A8C; --amber:#D99A2B; --terra:#C0503A; --sage:#5B8E7D;
+    --slate:#6B7C8A; --dusk:#3D5A80; --ink:#1A1F2B; --light:#EEF2F4; --hl:#FBE3B0; --white:#fff;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:Calibri,"Segoe UI",Candara,system-ui,-apple-system,sans-serif;color:var(--ink);
+       background:var(--white);font-size:17px;line-height:1.5}
+  h1,h2,h3{font-family:Cambria,Georgia,"Times New Roman",serif;color:var(--navy);line-height:1.2;margin:0}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header{background:var(--navy);color:var(--white);padding:28px 0 26px}
+  header .kicker{color:var(--amber);font-weight:700;letter-spacing:.12em;font-size:13px;text-transform:uppercase}
+  header h1{color:var(--white);font-size:clamp(26px,4.5vw,38px);margin:6px 0 10px}
+  header .q{font-family:Cambria,Georgia,serif;font-style:italic;font-size:clamp(17px,2.6vw,21px);color:#DDE6EB}
+  nav{position:sticky;top:0;z-index:5;background:var(--white);border-bottom:1px solid #DDE3E7}
+  nav .wrap{display:flex;gap:18px;overflow-x:auto;padding-top:10px;padding-bottom:10px;white-space:nowrap}
+  nav a{color:var(--teal);text-decoration:none;font-weight:700;font-size:15px}
+  nav a:hover{text-decoration:underline}
+  section{padding:30px 0 8px}
+  h2{font-size:26px;margin-bottom:6px}
+  .lead{color:var(--slate);margin:0 0 16px}
+  .label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--slate)}
+
+  /* reader picker */
+  .readers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0 6px}
+  .readers button{font:inherit;font-weight:700;color:var(--navy);background:var(--light);border:2px solid transparent;
+       border-radius:12px;padding:12px 14px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px}
+  .readers button .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--white);
+       display:grid;place-items:center;font-size:14px}
+  .readers button[aria-pressed="true"]{border-color:var(--teal);background:#E2EFF1}
+  .readers button[aria-pressed="true"] .n{background:var(--teal)}
+  .readers button:focus-visible,.copy:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:8px 0}
+  .step{background:var(--light);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px}
+  .step .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--white);
+       display:grid;place-items:center;font-weight:700}
+  .step .t{flex:1}
+  .pill{display:inline-block;background:var(--amber);color:var(--navy);font-weight:700;font-size:12px;
+       border-radius:999px;padding:3px 10px;white-space:nowrap}
+
+  /* roles */
+  table.roles{width:100%;border-collapse:collapse;margin:6px 0}
+  table.roles td{padding:9px 10px;border-bottom:1px solid #DDE3E7;vertical-align:top}
+  table.roles td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
+  table.roles td.why{color:var(--slate);font-style:italic}
+
+  /* cards */
+  .cards{display:grid;grid-template-columns:1fr;gap:18px}
+  .card{background:var(--light);border-radius:16px;padding:16px}
+  .card .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .tag{background:var(--navy);color:var(--white);font-weight:700;letter-spacing:.08em;font-size:13px;
+       text-transform:uppercase;border-radius:999px;padding:7px 14px}
+  .prompt{background:var(--white);border-radius:10px;padding:14px 16px}
+  .prompt p{margin:0 0 8px}
+  .prompt p:last-child{margin-bottom:0}
+  .prompt b.R{color:var(--dusk)} .prompt b.T{color:var(--teal)} .prompt b.C{color:var(--sage)}
+  .prompt b.O{color:#A8731A} .prompt b.G{color:var(--terra)}
+  .blank{font:inherit;font-weight:700;color:var(--ink);background:var(--hl);border:0;border-bottom:2px solid var(--amber);
+       border-radius:4px;padding:1px 6px;min-width:3ch}
+  .blank.short{width:4ch;text-align:center}
+  .blank.long{width:100%;margin-top:4px}
+  .blank::placeholder{color:#8A6A2A;font-weight:600}
+  .then{margin-top:10px;font-style:italic}
+  .copy{font:inherit;font-weight:700;font-size:15px;background:var(--teal);color:var(--white);border:0;border-radius:10px;
+       padding:9px 16px;cursor:pointer;min-height:42px}
+  .copy:hover{background:#17606E}
+  .copy.done{background:var(--sage)}
+  .warn{color:var(--terra);font-size:14px;margin:8px 0 0;min-height:1em}
+  .legend{font-size:14px;color:var(--slate)}
+  .legend span{background:var(--hl);font-weight:700;color:var(--ink);padding:0 5px;border-radius:3px}
+
+  /* slides */
+  figure{margin:0 0 22px}
+  figure img{width:100%;height:auto;border:1px solid #DDE3E7;border-radius:10px;display:block}
+  figcaption{color:var(--slate);font-size:14px;margin-top:6px}
+
+  table.cheat{width:100%;border-collapse:collapse;font-size:16px}
+  table.cheat th{background:var(--navy);color:var(--white);text-align:left;padding:9px 10px;font-size:13px;
+       letter-spacing:.06em;text-transform:uppercase}
+  table.cheat td{padding:9px 10px;border-bottom:1px solid #DDE3E7;vertical-align:top}
+  table.cheat tr:nth-child(even) td{background:var(--light)}
+  table.cheat td:first-child{font-weight:700;color:var(--navy)}
+  table.cheat td:last-child{font-style:italic}
+
+  .privacy{background:#F6E3DF;border-radius:12px;padding:12px 16px;margin:18px 0}
+  .privacy b{color:var(--terra)}
+  footer{color:var(--slate);font-size:14px;padding:22px 0 40px;border-top:1px solid #DDE3E7;margin-top:26px}
+  @media (min-width:900px){ .cards.two{grid-template-columns:1.25fr 1fr} }
+  section{scroll-margin-top:52px}
+  @media (max-width:560px){ table.cheat thead{display:none}
+       table.cheat td,table.roles td{display:block;border:0;padding:2px 10px}
+       table.cheat tr,table.roles tr{display:block;border-bottom:1px solid #DDE3E7;padding:8px 0}
+       table.cheat tr:nth-child(even) td{background:none} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">KSPP AI Workshop &middot; Activity 1</div>
+    <h1>Plan the briefing for your reader</h1>
+    <div class="q" id="question"></div>
+  </div>
+</header>
+<nav aria-label="Sections"><div class="wrap">
+  <a href="#reader">1. Your reader</a><a href="#prompts">2. Prompts</a><a href="#steps">3. Steps</a>
+  <a href="#slides">Slides</a><a href="#cheat">Cheat sheet</a>
+</div></nav>
+
+<main class="wrap">
+  <section id="reader">
+    <h2>1. Pick your group&rsquo;s reader</h2>
+    <p class="lead">The facilitator gives each group one. It fills in the prompts below.</p>
+    <div class="readers" id="readers" role="group" aria-label="Your reader"></div>
+  </section>
+
+  <section id="prompts">
+    <h2>2. Copy your prompt</h2>
+    <p class="lead">Each person runs one version on their own laptop, in a new chat.
+      <span class="legend"><span>highlighted</span> = fill in before you copy.</span></p>
+    <table class="roles" id="roles"></table>
+    <div class="cards" style="margin-top:16px">
+      <div class="card" id="driver"></div>
+    </div>
+    <div class="cards two" style="margin-top:18px" id="cards"></div>
+  </section>
+
+  <section id="steps">
+    <h2>3. Run, compare, agree</h2>
+    <p class="lead">Three steps, three minutes each.</p>
+    <div class="steps" id="steplist"></div>
+    <p>You produce a plan of up to 5 rows: <b>sub-question | data needed | source</b>.
+       Done when every row can be answered from a source you can name.</p>
+    <div class="privacy">Never paste <b>confidential, unpublished or personal data</b> into free AI accounts.</div>
+  </section>
+
+  <section id="slides">
+    <h2>Slides</h2>
+    <p class="lead">Tap a slide to open it full size.</p>
+    <div id="slidelist"></div>
+  </section>
+
+  <section id="cheat">
+    <h2>Prompting cheat sheet</h2>
+    <table class="cheat"><thead><tr><th>Technique</th><th>What it does</th><th>Try this</th></tr></thead>
+      <tbody id="cheatrows"></tbody></table>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  KSPP AI Workshop &middot; What AI can and cannot do for policy research.
+  Prompting material adapted from Mar&scaron;&aacute;l &amp; Hatipoglu, <i>Generative AI for Evidence-Based Oil Markets</i> (KAPSARC, 2026).
+</div></footer>
+
+<script>
+const DATA = {"question": "What impact has the West-Asia war had on the GCC economy?", "readers": ["Central bank", "Foreign investor", "Shipping and logistics firm", "Ministry of labour"], "steps": [["Run your prompt; read the output.", 3], ["Compare: could a stranger check it?", 3], ["Agree up to 5 rows: question, data, source.", 3]], "roles": [["Driver", "The plain question, exactly as written.", "Our baseline: what a vague prompt gives you."], ["Checker", "Card 1: Fill in the brief.", "The five parts, written for your reader."], ["Reporter", "Card 2: Let the AI interview you.", "It asks, then writes the prompt."], ["Fourth member", "Card 1 in a different chatbot.", "A second plan to compare with the Checker's."]], "driver": {"id": "driver", "role": "Driver", "title": "Driver: the plain question", "text": "What impact has the West-Asia war had on the GCC economy?"}, "cards": [{"id": "card1", "role": "Checker", "title": "Card 1: Fill in the brief", "lines": [["Role", ["You are an analyst preparing a briefing for ", {"blank": "reader", "hint": "your reader"}, "."]], ["Task", ["Do not answer yet. List the sub-questions this briefing must answer about “What impact has the West-Asia war had on the GCC economy?”, and the data needed for each."]], ["Context", [{"blank": "context", "hint": "which war, dates, countries, channels, baseline"}]], ["Output", ["One table: sub-question | data needed | source. Max ", {"blank": "rows", "hint": "5"}, " rows, ", {"blank": "words", "hint": "12"}, " words per cell."]], ["Guardrails", ["No numbers. If unsure, write “To verify”. Neutral language."]]]}, {"id": "card2", "role": "Reporter", "title": "Card 2: Let the AI interview you", "lines": [[null, ["I am preparing a briefing for ", {"blank": "reader", "hint": "your reader"}, " on the impact of the West-Asia war on the GCC economy."]], [null, ["Ask me up to 3 questions, one at a time."]], [null, ["Then write a five-part prompt (Role, Task, Context, Output, Guardrails) for the PLAN of this briefing, not the answer."]]], "then": "Run the prompt it writes in a new chat."}], "card2_then": "Run the prompt it writes in a new chat.", "slides": [{"src": "slides/activity-1-setup.png", "caption": "Slide 13 · Activity 1: your reader and who runs what"}, {"src": "slides/activity-1-live.png", "caption": "Slide 14 · Activity 1 live: run, compare, agree"}, {"src": "slides/prompting-cheat-sheet.png", "caption": "Slide 16 · Prompting cheat sheet"}], "cheatsheet": [["Instruct, don't complete", "A bare phrase gets continued; an instruction gets done.", "“Classify as positive, neutral or negative: <text>”"], ["Five-part brief", "Role, task, context, output, guardrails.", "See Card 1"], ["Plan first", "Ask for the plan, not the answer.", "“Do not answer yet. List the sub-questions…”"], ["Show examples", "Two labelled examples teach it your categories.", "“'Tanker premiums rise' → shipping and trade”"], ["Ask me first", "It asks clarifying questions before answering.", "“Ask me up to 5 questions first.”"], ["Let the AI write the prompt", "It drafts the prompt; you review and run it.", "“Write a prompt that… Ask me what you need first.”"], ["Neutral framing", "Removes your view; models tend to agree with you.", "“What impact, positive or negative, has the war had?”"]]};
+const LETTER = {Role:"R", Task:"T", Context:"C", Output:"O", Guardrails:"G"};
+const state = JSON.parse(localStorage.getItem("kspp-a1") || "{}");
+state.fills = state.fills || {};
+const save = () => localStorage.setItem("kspp-a1", JSON.stringify(state));
+const el = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else e.setAttribute(k, v);
+  }
+  kids.flat().forEach(k => e.append(k));
+  return e;
+};
+
+document.getElementById("question").textContent = "“" + DATA.question + "”";
+
+// readers
+const rbox = document.getElementById("readers");
+DATA.readers.forEach((r, i) => {
+  const b = el("button", {type: "button", "aria-pressed": String(state.fills.reader === r)},
+               el("span", {class: "n", text: String(i + 1)}), r);
+  b.addEventListener("click", () => { setFill("reader", r); });
+  rbox.append(b);
+});
+
+// roles
+const roles = document.getElementById("roles");
+DATA.roles.forEach(([who, runs, why]) =>
+  roles.append(el("tr", {}, el("td", {text: who}), el("td", {text: runs}), el("td", {class: "why", text: why}))));
+
+// steps
+const sl = document.getElementById("steplist");
+DATA.steps.forEach(([t, m], i) => sl.append(el("div", {class: "step"},
+  el("span", {class: "n", text: String(i + 1)}), el("span", {class: "t", text: t}),
+  el("span", {class: "pill", text: m + " MIN"}))));
+
+// blanks
+const inputs = {};
+function blankInput(seg) {
+  const cls = seg.blank === "context" ? "blank long" : (/^\d+$/.test(seg.hint) ? "blank short" : "blank");
+  const inp = el("input", {class: cls, type: "text", placeholder: seg.hint, "aria-label": seg.hint,
+                           autocomplete: "off", spellcheck: "false"});
+  if (/^\d+$/.test(seg.hint)) { inp.setAttribute("inputmode", "numeric"); if (!(seg.blank in state.fills)) state.fills[seg.blank] = seg.hint; }
+  inp.value = state.fills[seg.blank] || "";
+  if (cls === "blank") inp.size = Math.max(seg.hint.length, (inp.value || "").length) + 1;
+  inp.addEventListener("input", () => setFill(seg.blank, inp.value, inp));
+  (inputs[seg.blank] = inputs[seg.blank] || []).push(inp);
+  return inp;
+}
+function setFill(key, value, from) {
+  state.fills[key] = value; save();
+  (inputs[key] || []).forEach(i => { if (i !== from) i.value = value;
+    if (i.className === "blank") i.size = Math.max(i.placeholder.length, value.length) + 1; });
+  if (key === "reader") rbox.querySelectorAll("button").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.textContent.slice(1) === value)));
+}
+
+function cardText(card) {
+  const missing = new Set();
+  const lines = card.lines.map(([label, segs]) => {
+    const s = segs.map(seg => {
+      if (typeof seg === "string") return seg;
+      const v = (state.fills[seg.blank] || "").trim();
+      if (!v) { missing.add(seg.hint); return "[" + seg.hint + "]"; }
+      return v;
+    }).join("");
+    return label ? label + ": " + s : s;
+  });
+  return {text: lines.join("\n"), missing: [...missing]};
+}
+
+async function copyText(text, btn, warnEl, missing) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) {  // older browsers, or pages not served over https
+    const ta = el("textarea"); ta.value = text; document.body.append(ta); ta.select();
+    document.execCommand("copy"); ta.remove();
+  }
+  btn.textContent = "Copied"; btn.classList.add("done");
+  setTimeout(() => { btn.textContent = "Copy prompt"; btn.classList.remove("done"); }, 1800);
+  if (warnEl) warnEl.textContent = missing && missing.length
+    ? "Copied, but still blank: " + missing.join("; ") + ". Fill it in the chat before you send." : "";
+}
+
+// driver
+const dv = document.getElementById("driver");
+const dbtn = el("button", {class: "copy", type: "button", text: "Copy prompt"});
+dv.append(el("div", {class: "top"}, el("span", {class: "tag", text: "Driver · the plain question"}), dbtn),
+          el("div", {class: "prompt"}, el("p", {}, el("b", {text: "Paste exactly as written: "}),
+             el("i", {text: "“" + DATA.driver.text + "”"}))));
+dbtn.addEventListener("click", () => copyText(DATA.driver.text, dbtn));
+
+// cards
+const cbox = document.getElementById("cards");
+DATA.cards.forEach(card => {
+  const btn = el("button", {class: "copy", type: "button", text: "Copy prompt"});
+  const warn = el("p", {class: "warn", "aria-live": "polite"});
+  const prompt = el("div", {class: "prompt"});
+  card.lines.forEach(([label, segs]) => {
+    const p = el("p");
+    if (label) p.append(el("b", {class: LETTER[label], text: label + ": "}));
+    segs.forEach(seg => p.append(typeof seg === "string" ? seg : blankInput(seg)));
+    prompt.append(p);
+  });
+  const box = el("div", {class: "card", id: card.id},
+    el("div", {class: "top"}, el("span", {class: "tag", text: card.role + " · " + card.title}), btn), prompt);
+  if (card.id === "card2") box.append(el("p", {class: "then"}, el("b", {text: "Then: "}), DATA.card2_then));
+  box.append(warn);
+  btn.addEventListener("click", () => { const r = cardText(card); copyText(r.text, btn, warn, r.missing); });
+  cbox.append(box);
+});
+save();
+
+// slides
+const sbox = document.getElementById("slidelist");
+DATA.slides.forEach(s => sbox.append(el("figure", {},
+  el("a", {href: s.src, target: "_blank", rel: "noopener"}, el("img", {src: s.src, alt: s.caption, loading: "lazy"})),
+  el("figcaption", {text: s.caption}))));
+
+// cheat sheet
+const cr = document.getElementById("cheatrows");
+DATA.cheatsheet.forEach(([a, b, c]) => cr.append(el("tr", {}, el("td", {text: a}), el("td", {text: b}),
+  el("td", {text: c}))));
+</script>
+</body>
+</html>
