@@ -1,7 +1,8 @@
-# KSPP AI Workshop: Activity 1 prompt cards
+# KSPP AI Workshop: prompt cards
 
 A one-page site where participants pick their group's reader, fill in the blanks and copy the prompts for
-Activity 1. It also holds the activity slides and the prompting cheat sheet.
+Activity 1, and find Card 3, the links and the scorecard for Activity 2 (the source race). It also holds the
+activity slides and the prompting cheat sheet.
 
 The page is generated: edit `_build/workshop_content.py` in the workshop folder, then run
 `python _build/build_site.py --slides` and commit the result.

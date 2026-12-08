@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KSPP AI Workshop &middot; Activity 1 prompt cards</title>
-<meta name="description" content="Copy-paste prompt cards for Activity 1 of the KSPP AI Workshop.">
+<title>KSPP AI Workshop &middot; Prompt cards</title>
+<meta name="description" content="Copy-paste prompt cards for Activities 1 and 2 of the KSPP AI Workshop.">
 <style>
   :root{
     --navy:#0E2F44; --teal:#1F7A8C; --amber:#D99A2B; --terra:#C0503A; --sage:#5B8E7D;
@@ -92,6 +92,11 @@
   table.cheat td:first-child{font-weight:700;color:var(--navy)}
   table.cheat td:last-child{font-style:italic}
 
+  ul.places,ul.score{margin:0;padding:0;list-style:none;background:var(--white);border-radius:10px;padding:10px 16px}
+  ul.places li,ul.score li{padding:6px 0;border-bottom:1px solid #E4E9EC}
+  ul.places li:last-child,ul.score li:last-child{border-bottom:0}
+  ul.places a{color:var(--teal);font-weight:700}
+  ul.score li b{color:var(--navy)}
   .privacy{background:#F6E3DF;border-radius:12px;padding:12px 16px;margin:18px 0}
   .privacy b{color:var(--terra)}
   footer{color:var(--slate);font-size:14px;padding:22px 0 40px;border-top:1px solid #DDE3E7;margin-top:26px}
@@ -106,25 +111,25 @@
 <body>
 <header>
   <div class="wrap">
-    <div class="kicker">KSPP AI Workshop &middot; Activity 1</div>
-    <h1>Plan the briefing for your reader</h1>
+    <div class="kicker">KSPP AI Workshop &middot; Prompt cards</div>
+    <h1>Activity 1: plan the briefing &middot; Activity 2: source race</h1>
     <div class="q" id="question"></div>
   </div>
 </header>
 <nav aria-label="Sections"><div class="wrap">
-  <a href="#reader">1. Your reader</a><a href="#prompts">2. Prompts</a><a href="#steps">3. Steps</a>
-  <a href="#slides">Slides</a><a href="#cheat">Cheat sheet</a>
+  <a href="#reader">A1 &middot; Reader</a><a href="#prompts">A1 &middot; Prompts</a><a href="#steps">A1 &middot; Steps</a>
+  <a href="#race">A2 &middot; Source race</a><a href="#slides">Slides</a><a href="#cheat">Cheat sheet</a>
 </div></nav>
 
 <main class="wrap">
   <section id="reader">
-    <h2>1. Pick your group&rsquo;s reader</h2>
+    <h2>Activity 1 &middot; 1. Pick your group&rsquo;s reader</h2>
     <p class="lead">The facilitator gives each group one. It fills in the prompts below.</p>
     <div class="readers" id="readers" role="group" aria-label="Your reader"></div>
   </section>
 
   <section id="prompts">
-    <h2>2. Copy your prompt</h2>
+    <h2>Activity 1 &middot; 2. Copy your prompt</h2>
     <p class="lead">Each person runs one version on their own laptop, in a new chat.
       <span class="legend"><span>highlighted</span> = fill in before you copy.</span></p>
     <table class="roles" id="roles"></table>
@@ -135,12 +140,27 @@
   </section>
 
   <section id="steps">
-    <h2>3. Run, compare, agree</h2>
+    <h2>Activity 1 &middot; 3. Run, compare, agree</h2>
     <p class="lead">Three steps, three minutes each.</p>
     <div class="steps" id="steplist"></div>
     <p>You produce a plan of up to 5 rows: <b>sub-question | data needed | source</b>.
        Done when every row can be answered from a source you can name.</p>
     <div class="privacy">Never paste <b>confidential, unpublished or personal data</b> into free AI accounts.</div>
+  </section>
+
+  <section id="race">
+    <h2>Activity 2 &middot; Source race</h2>
+    <p class="lead">Pick one row of your plan, the one your reader cares most about. Take one lane each, find one
+      source for that row, then score it. <b id="winner"></b></p>
+    <div class="steps" id="a2steps"></div>
+    <table class="roles" id="lanes"></table>
+    <div class="cards" style="margin-top:16px" id="card3box"></div>
+    <div class="cards two" style="margin-top:18px">
+      <div class="card"><div class="top"><span class="tag">Where to look</span></div>
+        <ul class="places" id="places"></ul></div>
+      <div class="card"><div class="top"><span class="tag">Score each source</span></div>
+        <ul class="score" id="score"></ul></div>
+    </div>
   </section>
 
   <section id="slides">
@@ -158,11 +178,12 @@
 
 <footer><div class="wrap">
   KSPP AI Workshop &middot; What AI can and cannot do for policy research.
+  Research-tool material adapted from S. M. Sirin, <i>AI-Research 101</i> (2026).
   Prompting material adapted from Mar&scaron;&aacute;l &amp; Hatipoglu, <i>Generative AI for Evidence-Based Oil Markets</i> (KAPSARC, 2026).
 </div></footer>
 
 <script>
-const DATA = {"question": "What impact has the West-Asia war had on the GCC economy?", "readers": ["Central bank", "Foreign investor", "Shipping and logistics firm", "Ministry of labour"], "steps": [["Run your prompt; read the output.", 3], ["Compare: could a stranger check it?", 3], ["Agree up to 5 rows: question, data, source.", 3]], "roles": [["Driver", "The plain question, exactly as written.", "Our baseline: what a vague prompt gives you."], ["Checker", "Card 1: Fill in the brief.", "The five parts, written for your reader."], ["Reporter", "Card 2: Let the AI interview you.", "It asks, then writes the prompt."], ["Fourth member", "Card 1 in a different chatbot.", "A second plan to compare with the Checker's."]], "driver": {"id": "driver", "role": "Driver", "title": "Driver: the plain question", "text": "What impact has the West-Asia war had on the GCC economy?"}, "cards": [{"id": "card1", "role": "Checker", "title": "Card 1: Fill in the brief", "lines": [["Role", ["You are an analyst preparing a briefing for ", {"blank": "reader", "hint": "your reader"}, "."]], ["Task", ["Do not answer yet. List the sub-questions this briefing must answer about “What impact has the West-Asia war had on the GCC economy?”, and the data needed for each."]], ["Context", [{"blank": "context", "hint": "which war, dates, countries, channels, baseline"}]], ["Output", ["One table: sub-question | data needed | source. Max ", {"blank": "rows", "hint": "5"}, " rows, ", {"blank": "words", "hint": "12"}, " words per cell."]], ["Guardrails", ["No numbers. If unsure, write “To verify”. Neutral language."]]]}, {"id": "card2", "role": "Reporter", "title": "Card 2: Let the AI interview you", "lines": [[null, ["I am preparing a briefing for ", {"blank": "reader", "hint": "your reader"}, " on the impact of the West-Asia war on the GCC economy."]], [null, ["Ask me up to 3 questions, one at a time."]], [null, ["Then write a five-part prompt (Role, Task, Context, Output, Guardrails) for the PLAN of this briefing, not the answer."]]], "then": "Run the prompt it writes in a new chat."}], "card2_then": "Run the prompt it writes in a new chat.", "slides": [{"src": "slides/activity-1-setup.png", "caption": "Slide 13 · Activity 1: your reader and who runs what"}, {"src": "slides/activity-1-live.png", "caption": "Slide 14 · Activity 1 live: run, compare, agree"}, {"src": "slides/prompting-cheat-sheet.png", "caption": "Slide 16 · Prompting cheat sheet"}], "cheatsheet": [["Instruct, don't complete", "A bare phrase gets continued; an instruction gets done.", "“Classify as positive, neutral or negative: <text>”"], ["Five-part brief", "Role, task, context, output, guardrails.", "See Card 1"], ["Plan first", "Ask for the plan, not the answer.", "“Do not answer yet. List the sub-questions…”"], ["Show examples", "Two labelled examples teach it your categories.", "“'Tanker premiums rise' → shipping and trade”"], ["Ask me first", "It asks clarifying questions before answering.", "“Ask me up to 5 questions first.”"], ["Let the AI write the prompt", "It drafts the prompt; you review and run it.", "“Write a prompt that… Ask me what you need first.”"], ["Neutral framing", "Removes your view; models tend to agree with you.", "“What impact, positive or negative, has the war had?”"]]};
+const DATA = {"question": "What impact has the West-Asia war had on the GCC economy?", "readers": ["Central bank", "Foreign investor", "Shipping and logistics firm", "Ministry of labour"], "steps": [["Run your prompt; read the output.", 3], ["Compare: could a stranger check it?", 3], ["Agree up to 5 rows: question, data, source.", 3]], "roles": [["Driver", "The plain question, exactly as written.", "Our baseline: what a vague prompt gives you."], ["Checker", "Card 1: Fill in the brief.", "The five parts, written for your reader."], ["Reporter", "Card 2: Let the AI interview you.", "It asks, then writes the prompt."], ["Fourth member", "Card 1 in a different chatbot.", "A second plan to compare with the Checker's."]], "driver": {"id": "driver", "role": "Driver", "title": "Driver: the plain question", "text": "What impact has the West-Asia war had on the GCC economy?"}, "cards": [{"id": "card1", "role": "Checker", "title": "Card 1: Fill in the brief", "lines": [["Role", ["You are an analyst preparing a briefing for ", {"blank": "reader", "hint": "your reader"}, "."]], ["Task", ["Do not answer yet. List the sub-questions this briefing must answer about “What impact has the West-Asia war had on the GCC economy?”, and the data needed for each."]], ["Context", [{"blank": "context", "hint": "which war, dates, countries, channels, baseline"}]], ["Output", ["One table: sub-question | data needed | source. Max ", {"blank": "rows", "hint": "5"}, " rows, ", {"blank": "words", "hint": "12"}, " words per cell."]], ["Guardrails", ["No numbers. If unsure, write “To verify”. Neutral language."]]]}, {"id": "card2", "role": "Reporter", "title": "Card 2: Let the AI interview you", "lines": [[null, ["I am preparing a briefing for ", {"blank": "reader", "hint": "your reader"}, " on the impact of the West-Asia war on the GCC economy."]], [null, ["Ask me up to 3 questions, one at a time."]], [null, ["Then write a five-part prompt (Role, Task, Context, Output, Guardrails) for the PLAN of this briefing, not the answer."]]], "then": "Run the prompt it writes in a new chat."}], "card2_then": "Run the prompt it writes in a new chat.", "slides": [{"src": "slides/activity-1-setup.png", "caption": "Slide 13 · Activity 1: your reader and who runs what"}, {"src": "slides/activity-1-live.png", "caption": "Slide 14 · Activity 1 live: run, compare, agree"}, {"src": "slides/prompting-cheat-sheet.png", "caption": "Slide 16 · Prompting cheat sheet"}, {"src": "slides/activity-2-setup.png", "caption": "Slide 21 · Activity 2: source race"}, {"src": "slides/activity-2-live.png", "caption": "Slide 22 · Activity 2 live: race, score, pick"}], "cheatsheet": [["Instruct, don't complete", "A bare phrase gets continued; an instruction gets done.", "“Classify as positive, neutral or negative: <text>”"], ["Five-part brief", "Role, task, context, output, guardrails.", "See Card 1"], ["Plan first", "Ask for the plan, not the answer.", "“Do not answer yet. List the sub-questions…”"], ["Show examples", "Two labelled examples teach it your categories.", "“'Tanker premiums rise' → shipping and trade”"], ["Ask me first", "It asks clarifying questions before answering.", "“Ask me up to 5 questions first.”"], ["Let the AI write the prompt", "It drafts the prompt; you review and run it.", "“Write a prompt that… Ask me what you need first.”"], ["Neutral framing", "Removes your view; models tend to agree with you.", "“What impact, positive or negative, has the war had?”"]], "a2steps": [["Race: each lane finds one source for your row.", 5], ["Score each source: recent, open, on point.", 2], ["Pick the winner; add it to your plan.", 1]], "lanes": [["Chatbot", "ChatGPT · Claude · Gemini", "Paste Card 3, with your row's sub-question filled in."], ["Papers", "Google Scholar · Consensus", "Google Scholar: type your row's key words, then click “Since 2026” on the left. Or ask Consensus your row as a question."], ["Data and reports", "PortWatch · JODI-Oil · IMF · central banks", "Shipping: PortWatch, Strait of Hormuz. Oil: JODI-Oil. Budgets and non-oil: the IMF country page or a central bank's statistics."], ["Fourth person", "A second chatbot", "Card 3 in a different chatbot."]], "card3": {"id": "card3", "role": "Driver", "title": "Card 3: Ask the chatbot for sources", "lines": [[null, ["Our briefing asks: ", {"blank": "row", "hint": "the sub-question in your chosen row"}]], [null, ["Scope: the six GCC economies; the war that began on 28 February 2026 and what followed."]], [null, ["List the 3 most recent sources that answer this. For each give the title, publisher, date and a link."]], [null, ["Do not summarise the findings. If you are not sure a source exists, write “Not sure it exists”."]]]}, "places": [["IMF PortWatch", "portwatch.imf.org", "Ship transits through Hormuz, Bab el-Mandeb and other chokepoints"], ["JODI-Oil", "jodidata.org", "Monthly oil production, exports and stocks by country"], ["IMF", "imf.org", "Regional Economic Outlook, Article IV reports, country pages"], ["Central banks and statistics offices", "", "Monthly bulletins: trade, tourism, PMI, government finance"], ["Google Scholar", "scholar.google.com", "Papers; click “Since 2026” on the left to see the newest"], ["Consensus", "consensus.app", "Papers, searched with a plain-English question (free tier)"]], "scorecard": [["Recent", "What is the latest date it covers?"], ["Open", "Does it open with no login or paywall?"], ["On point", "Does it answer your row, not just the topic?"]], "winner": "The source with the most ticks wins. Tie? The more recent one."};
 const LETTER = {Role:"R", Task:"T", Context:"C", Output:"O", Guardrails:"G"};
 const state = JSON.parse(localStorage.getItem("kspp-a1") || "{}");
 state.fills = state.fills || {};
@@ -201,7 +222,7 @@ DATA.steps.forEach(([t, m], i) => sl.append(el("div", {class: "step"},
 // blanks
 const inputs = {};
 function blankInput(seg) {
-  const cls = seg.blank === "context" ? "blank long" : (/^\d+$/.test(seg.hint) ? "blank short" : "blank");
+  const cls = (seg.blank === "context" || seg.blank === "row") ? "blank long" : (/^\d+$/.test(seg.hint) ? "blank short" : "blank");
   const inp = el("input", {class: cls, type: "text", placeholder: seg.hint, "aria-label": seg.hint,
                            autocomplete: "off", spellcheck: "false"});
   if (/^\d+$/.test(seg.hint)) { inp.setAttribute("inputmode", "numeric"); if (!(seg.blank in state.fills)) state.fills[seg.blank] = seg.hint; }
@@ -272,6 +293,36 @@ DATA.cards.forEach(card => {
   btn.addEventListener("click", () => { const r = cardText(card); copyText(r.text, btn, warn, r.missing); });
   cbox.append(box);
 });
+// Activity 2
+document.getElementById("winner").textContent = DATA.winner;
+const a2 = document.getElementById("a2steps");
+DATA.a2steps.forEach(([t, m], i) => a2.append(el("div", {class: "step"},
+  el("span", {class: "n", text: String(i + 1)}), el("span", {class: "t", text: t}),
+  el("span", {class: "pill", text: m + " MIN"}))));
+const lanes = document.getElementById("lanes");
+DATA.lanes.forEach(([lane, ex, act]) =>
+  lanes.append(el("tr", {}, el("td", {text: lane}), el("td", {class: "why", text: ex}), el("td", {text: act}))));
+(() => {
+  const card = DATA.card3;
+  const btn = el("button", {class: "copy", type: "button", text: "Copy prompt"});
+  const warn = el("p", {class: "warn", "aria-live": "polite"});
+  const prompt = el("div", {class: "prompt"});
+  card.lines.forEach(([label, segs]) => {
+    const p = el("p");
+    segs.forEach(seg => p.append(typeof seg === "string" ? seg : blankInput(seg)));
+    prompt.append(p);
+  });
+  const box = el("div", {class: "card", id: card.id},
+    el("div", {class: "top"}, el("span", {class: "tag", text: "Chatbot lane · " + card.title}), btn), prompt, warn);
+  btn.addEventListener("click", () => { const r = cardText(card); copyText(r.text, btn, warn, r.missing); });
+  document.getElementById("card3box").append(box);
+})();
+const places = document.getElementById("places");
+DATA.places.forEach(([name, url, what]) => places.append(el("li", {},
+  url ? el("a", {href: "https://" + url, target: "_blank", rel: "noopener", text: name}) : el("b", {text: name}),
+  " " + (url ? "(" + url + ")" : "(search for it)") + ": " + what)));
+const score = document.getElementById("score");
+DATA.scorecard.forEach(([t, q]) => score.append(el("li", {}, "☐ ", el("b", {text: t + ": "}), q)));
 save();
 
 // slides
