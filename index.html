@@ -4,232 +4,387 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KSPP AI Workshop &middot; Prompt cards</title>
-<meta name="description" content="Copy-paste prompt cards for Activities 1 to 4 of the KSPP AI Workshop.">
+<meta name="description" content="Prompt cards, checklists and links for the four group activities of the KSPP AI Workshop: what AI can and cannot do for policy research.">
+<meta property="og:title" content="KSPP AI Workshop &middot; Prompt cards">
+<meta property="og:description" content="Prompt cards, checklists and links for the four group activities.">
+<meta property="og:image" content="https://sharan-banerjee-kapsarc.github.io/KSPP-AI-workshop/slides/activity-1-live.png">
+<meta name="theme-color" content="#019247">
 <style>
   :root{
-    --navy:#0E2F44; --teal:#1F7A8C; --amber:#D99A2B; --terra:#C0503A; --sage:#5B8E7D;
-    --slate:#6B7C8A; --dusk:#3D5A80; --ink:#1A1F2B; --light:#EEF2F4; --hl:#FBE3B0; --white:#fff;
+    --green:#019247; --dark:#01753A; --leaf:#4CB648; --navy:#000C37; --ink:#3C3C3C; --muted:#6E6E6E;
+    --rule:#C8C8C8; --fill:#F2F2F2; --cream:#FFF2E8; --red:#B5452F; --hl:#D6EDCC; --white:#fff;
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{margin:0;font-family:Calibri,"Segoe UI",Candara,system-ui,-apple-system,sans-serif;color:var(--ink);
-       background:var(--white);font-size:17px;line-height:1.5}
-  h1,h2,h3{font-family:Cambria,Georgia,"Times New Roman",serif;color:var(--navy);line-height:1.2;margin:0}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-  header{background:var(--navy);color:var(--white);padding:28px 0 26px}
-  header .kicker{color:var(--amber);font-weight:700;letter-spacing:.12em;font-size:13px;text-transform:uppercase}
-  header h1{color:var(--white);font-size:clamp(26px,4.5vw,38px);margin:6px 0 10px}
-  header .q{font-family:Cambria,Georgia,serif;font-style:italic;font-size:clamp(17px,2.6vw,21px);color:#DDE6EB}
-  nav{position:sticky;top:0;z-index:5;background:var(--white);border-bottom:1px solid #DDE3E7}
-  nav .wrap{display:flex;gap:18px;overflow-x:auto;padding-top:10px;padding-bottom:10px;white-space:nowrap}
-  nav a{color:var(--teal);text-decoration:none;font-weight:700;font-size:15px}
-  nav a:hover{text-decoration:underline}
-  section{padding:30px 0 8px}
-  h2{font-size:26px;margin-bottom:6px}
-  .lead{color:var(--slate);margin:0 0 16px}
-  .label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--slate)}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;font-family:"Symbio AR+LT","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+       color:var(--ink);background:var(--white);font-size:17px;line-height:1.55}
+  h1,h2,h3{font-weight:400;line-height:1.2;margin:0;color:var(--ink)}
+  a{color:var(--green)}
+  b,strong{font-weight:600}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .cap{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);font-weight:600}
+  .num{font-weight:300;color:var(--green);line-height:1;font-variant-numeric:lining-nums}
+  .muted{color:var(--muted)}
+  :focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
 
-  /* reader picker */
-  .readers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0 6px}
-  .readers button{font:inherit;font-weight:700;color:var(--navy);background:var(--light);border:2px solid transparent;
-       border-radius:12px;padding:12px 14px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px}
-  .readers button .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--white);
-       display:grid;place-items:center;font-size:14px}
-  .readers button[aria-pressed="true"]{border-color:var(--teal);background:#E2EFF1}
-  .readers button[aria-pressed="true"] .n{background:var(--teal)}
-  .readers button:focus-visible,.copy:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+  /* hero */
+  .hero{position:relative;background:var(--green);color:var(--white);overflow:hidden}
+  .hero::after{content:"";position:absolute;top:0;right:0;bottom:0;width:50%;pointer-events:none;
+       background:repeating-linear-gradient(-45deg,transparent 0 22px,rgba(255,255,255,.2) 22px 25px);
+       -webkit-mask-image:linear-gradient(to left,#000 25%,transparent);mask-image:linear-gradient(to left,#000 25%,transparent)}
+  .hero .wrap{position:relative;z-index:1;padding-top:44px;padding-bottom:46px}
+  .hero .cap{color:var(--white)}
+  .hero h1{color:var(--white);font-size:clamp(32px,5.2vw,52px);margin:14px 0 16px;max-width:16ch}
+  .hero p{max-width:54ch;margin:0 0 28px;font-size:18px;color:#E6F4EC}
+  .hero .q{border-top:1px solid rgba(255,255,255,.5);padding-top:16px;max-width:780px}
+  .hero .q .text{font-size:clamp(20px,2.8vw,27px);margin-top:6px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:var(--white);border-bottom:1px solid var(--rule)}
+  nav .wrap{display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+  nav .wrap::-webkit-scrollbar{display:none}
+  nav a{display:block;padding:14px 12px 11px;text-decoration:none;color:var(--ink);font-size:15px;
+        border-bottom:3px solid transparent}
+  nav a .num{font-size:17px;margin-right:6px}
+  nav a:hover{color:var(--green)}
+  nav a[aria-current="true"]{border-bottom-color:var(--green);color:var(--green)}
+
+  /* sections */
+  section{scroll-margin-top:58px}
+  .block{padding:60px 0 12px}
+  .head{display:flex;gap:26px;align-items:flex-end;padding-bottom:22px;border-bottom:1px solid var(--rule);
+        margin-bottom:26px}
+  .head .num{font-size:clamp(60px,9vw,104px)}
+  .head h2{font-size:clamp(27px,3.6vw,38px);margin-top:8px}
+  .lead{font-size:19px;max-width:68ch;margin:0 0 24px}
+  h3{font-size:22px;margin:40px 0 14px;display:flex;align-items:baseline;gap:12px}
+  h3 .num{font-size:30px}
+  .anchor{position:relative;top:-58px;display:block}
+
+  /* overview */
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .tile{display:block;text-decoration:none;color:var(--ink);border-top:3px solid var(--green);padding:14px 0 4px}
+  .tile .num{font-size:46px}
+  .tile strong{display:block;font-size:20px;margin:10px 0 4px}
+  .tile span{color:var(--muted);font-size:15px;display:block}
+  .tile:hover strong{color:var(--green)}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:44px}
+  .three > div > .cap{display:block;margin-bottom:10px}
+  ul.plain{list-style:none;margin:0;padding:0}
+  ul.plain li{padding:7px 0;border-bottom:1px solid #E3E3E3}
+  ul.plain li:last-child{border-bottom:0}
+
+  /* subhead bar, as on the slides */
+  .bar{background:var(--green);color:var(--white);font-weight:600;padding:8px 14px;font-size:17px}
+  .bar.navy{background:var(--navy)}
 
   /* steps */
-  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:8px 0}
-  .step{background:var(--light);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px}
-  .step .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--white);
-       display:grid;place-items:center;font-weight:700}
-  .step .t{flex:1}
-  .pill{display:inline-block;background:var(--amber);color:var(--navy);font-weight:700;font-size:12px;
-       border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 30px;
+         padding:4px 0 20px;border-bottom:1px solid var(--rule);margin-bottom:26px}
+  .step{display:flex;gap:14px;align-items:flex-start}
+  .step .num{font-size:36px;min-width:1.25em}
+  .step small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
 
-  /* roles */
-  table.roles{width:100%;border-collapse:collapse;margin:6px 0}
-  table.roles td{padding:9px 10px;border-bottom:1px solid #DDE3E7;vertical-align:top}
-  table.roles td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
-  table.roles td.why{color:var(--slate);font-style:italic}
+  /* readers */
+  .readers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:4px 0 8px}
+  .readers button{font:inherit;color:var(--ink);background:var(--white);border:1px solid var(--rule);
+       border-left:6px solid var(--rule);padding:14px 16px;text-align:left;cursor:pointer;display:flex;
+       align-items:center;gap:14px;min-height:56px}
+  .readers button .num{font-size:26px}
+  .readers button:hover{border-left-color:var(--leaf)}
+  .readers button[aria-pressed="true"]{border-color:var(--green);border-left-color:var(--green);background:var(--hl);
+       font-weight:600}
 
-  /* cards */
-  .cards{display:grid;grid-template-columns:1fr;gap:18px}
-  .card{background:var(--light);border-radius:16px;padding:16px}
-  .card .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-  .tag{background:var(--navy);color:var(--white);font-weight:700;letter-spacing:.08em;font-size:13px;
-       text-transform:uppercase;border-radius:999px;padding:7px 14px}
-  .prompt{background:var(--white);border-radius:10px;padding:14px 16px}
-  .prompt p{margin:0 0 8px}
+  /* who does what */
+  table.who{width:100%;border-collapse:collapse;margin:0 0 6px}
+  table.who td{padding:11px 12px 11px 0;border-bottom:1px solid #E3E3E3;vertical-align:top}
+  table.who td:first-child{font-weight:600;white-space:nowrap;width:1%;padding-right:24px}
+  table.who td.why{color:var(--muted)}
+
+  /* prompt cards */
+  .grid2{display:grid;grid-template-columns:1fr;gap:20px}
+  .card{background:var(--fill);border-left:6px solid var(--green);padding:18px 22px 20px}
+  .card + .card{margin-top:0}
+  .card .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .card .tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-weight:700}
+  .prompt p{margin:0 0 9px}
   .prompt p:last-child{margin-bottom:0}
-  .prompt b.R{color:var(--dusk)} .prompt b.T{color:var(--teal)} .prompt b.C{color:var(--sage)}
-  .prompt b.O{color:#A8731A} .prompt b.G{color:var(--terra)}
-  .blank{font:inherit;font-weight:700;color:var(--ink);background:var(--hl);border:0;border-bottom:2px solid var(--amber);
-       border-radius:4px;padding:1px 6px;min-width:3ch}
+  .prompt b.lab{color:var(--green)}
+  .then{margin:12px 0 0;color:var(--muted)}
+  .then b{color:var(--ink)}
+  .blank{font:inherit;font-weight:600;color:var(--ink);background:var(--hl);border:0;border-bottom:2px solid var(--green);
+       padding:1px 6px;min-width:3ch;border-radius:0}
   .blank.short{width:4ch;text-align:center}
   .blank.long{width:100%;margin-top:4px}
-  textarea.blank{display:block;resize:vertical;font-weight:600;line-height:1.4}
-  .blank::placeholder{color:#8A6A2A;font-weight:600}
-  .then{margin-top:10px;font-style:italic}
-  .copy{font:inherit;font-weight:700;font-size:15px;background:var(--teal);color:var(--white);border:0;border-radius:10px;
-       padding:9px 16px;cursor:pointer;min-height:42px}
-  .copy:hover{background:#17606E}
-  .copy.done{background:var(--sage)}
-  .warn{color:var(--terra);font-size:14px;margin:8px 0 0;min-height:1em}
-  .legend{font-size:14px;color:var(--slate)}
-  .legend span{background:var(--hl);font-weight:700;color:var(--ink);padding:0 5px;border-radius:3px}
+  textarea.blank{display:block;resize:vertical;line-height:1.4}
+  .blank::placeholder{color:#3F6B2E;font-weight:600;opacity:.85}
+  .copy{font:inherit;font-weight:600;font-size:15px;background:var(--green);color:var(--white);border:0;
+       padding:10px 18px;cursor:pointer;min-height:44px}
+  .copy:hover{background:var(--dark)}
+  .copy.done{background:var(--navy)}
+  .warn{color:var(--red);font-size:14px;margin:8px 0 0;min-height:1em}
+  .legend{font-size:15px;color:var(--muted)}
+  .legend span{background:var(--hl);font-weight:600;color:var(--ink);padding:0 5px;border-bottom:2px solid var(--green)}
+  pre.file{font-family:Consolas,"Cascadia Mono",Menlo,monospace;font-size:14px;line-height:1.5;background:var(--white);
+       margin:0;padding:14px 16px;overflow-x:auto;white-space:pre}
+
+  /* panels and lists */
+  .panel{background:var(--fill);padding:18px 22px}
+  .panel.cream{background:var(--cream)}
+  .warning{background:var(--cream);border-left:6px solid var(--red);padding:14px 20px;margin:26px 0 0}
+  .takeaway{color:var(--green);font-weight:600;font-size:19px;margin:22px 0 0}
+  ul.links{list-style:none;margin:0;padding:0}
+  ul.links li{padding:8px 0;border-bottom:1px solid #E3E3E3}
+  ul.links li:last-child{border-bottom:0}
+  ul.links a{font-weight:600}
+  .marks{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0;padding:0;list-style:none}
+  .marks li .sym{font-weight:700;margin-right:6px}
+  .mk-ok{color:var(--green)} .mk-no{color:var(--red)} .mk-q{color:var(--muted)}
+
+  /* four audits / four parts */
+  .four{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .four .body{padding:12px 2px 0}
+  .four .body p{margin:0 0 8px}
+  .four .pass{color:var(--muted);font-size:15px}
+
+  /* tables, KAPSARC style */
+  table.tbl{width:100%;border-collapse:collapse;font-size:16px}
+  table.tbl th{background:var(--green);color:var(--white);text-align:left;padding:9px 12px;font-size:13px;font-weight:600}
+  table.tbl td{padding:10px 12px;border-bottom:1px solid #E3E3E3;vertical-align:top}
+  table.tbl td:first-child{font-weight:600}
+  table.tbl code{font-family:Consolas,Menlo,monospace;font-size:15px;color:var(--navy)}
 
   /* slides */
-  figure{margin:0 0 22px}
-  figure img{width:100%;height:auto;border:1px solid #DDE3E7;border-radius:10px;display:block}
-  figcaption{color:var(--slate);font-size:14px;margin-top:6px}
+  details.slides{margin:30px 0 0;border-top:1px solid var(--rule)}
+  details.slides summary{cursor:pointer;padding:14px 0;font-weight:600;color:var(--green);list-style:none}
+  details.slides summary::-webkit-details-marker{display:none}
+  details.slides summary::before{content:"+ ";font-weight:400}
+  details.slides[open] summary::before{content:"− "}
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  figure{margin:0}
+  figure img{width:100%;height:auto;border:1px solid var(--rule);display:block}
+  figcaption{color:var(--muted);font-size:14px;margin-top:6px}
 
-  table.cheat{width:100%;border-collapse:collapse;font-size:16px}
-  table.cheat th{background:var(--navy);color:var(--white);text-align:left;padding:9px 10px;font-size:13px;
-       letter-spacing:.06em;text-transform:uppercase}
-  table.cheat td{padding:9px 10px;border-bottom:1px solid #DDE3E7;vertical-align:top}
-  table.cheat tr:nth-child(even) td{background:var(--light)}
-  table.cheat td:first-child{font-weight:700;color:var(--navy)}
-  table.cheat td:last-child{font-style:italic}
+  footer{background:var(--navy);color:#C9CDD8;font-size:14px;margin-top:70px}
+  footer .wrap{padding-top:30px;padding-bottom:40px;display:grid;grid-template-columns:2fr 1fr;gap:30px}
+  footer b{color:var(--white)}
+  footer a{color:#9FD98F}
 
-  ul.places,ul.score{margin:0;padding:0;list-style:none;background:var(--white);border-radius:10px;padding:10px 16px}
-  ul.places li,ul.score li{padding:6px 0;border-bottom:1px solid #E4E9EC}
-  ul.places li:last-child,ul.score li:last-child{border-bottom:0}
-  ul.places a{color:var(--teal);font-weight:700}
-  ul.score li b{color:var(--navy)}
-  .privacy{background:#F6E3DF;border-radius:12px;padding:12px 16px;margin:18px 0}
-  .privacy b{color:var(--terra)}
-  footer{color:var(--slate);font-size:14px;padding:22px 0 40px;border-top:1px solid #DDE3E7;margin-top:26px}
-  @media (min-width:900px){ .cards.two{grid-template-columns:1.25fr 1fr} }
-  section{scroll-margin-top:52px}
-  @media (max-width:560px){ table.cheat thead{display:none}
-       table.cheat td,table.roles td{display:block;border:0;padding:2px 10px}
-       table.cheat tr,table.roles tr{display:block;border-bottom:1px solid #DDE3E7;padding:8px 0}
-       table.cheat tr:nth-child(even) td{background:none} }
+  @media (min-width:900px){ .grid2.cols{grid-template-columns:1.2fr 1fr} .grid2.even{grid-template-columns:1fr 1fr} }
+  @media (max-width:880px){ .tiles,.four{grid-template-columns:repeat(2,1fr)} .three{grid-template-columns:1fr}
+       footer .wrap{grid-template-columns:1fr} }
+  @media (max-width:560px){ body{font-size:16px} .wrap{padding:0 18px} .tiles,.four,.gallery{grid-template-columns:1fr}
+       .head{gap:16px} .lead{font-size:17px}
+       table.tbl thead{display:none} table.tbl td,table.who td{display:block;border:0;padding:2px 0;width:auto}
+       table.tbl tr,table.who tr{display:block;border-bottom:1px solid #E3E3E3;padding:10px 0} }
+  @media print{ nav,.copy,details.slides{display:none} .hero{background:none;color:var(--ink)} .hero::after{display:none}
+       .hero h1,.hero .cap,.hero p{color:var(--ink)} }
 </style>
 </head>
 <body>
-<header>
+<header class="hero">
   <div class="wrap">
-    <div class="kicker">KSPP AI Workshop &middot; Prompt cards</div>
-    <h1>Plan the briefing &middot; Source race &middot; Four audits &middot; Plan the project</h1>
-    <div class="q" id="question"></div>
+    <div class="cap">KSPP AI Workshop &middot; KAPSARC</div>
+    <h1>What AI can and cannot do for policy research</h1>
+    <p>Prompt cards, checklists and links for the four group activities. Find your activity, fill in the
+      highlighted blanks, copy the prompt and paste it into a new chat.</p>
+    <div class="q"><div class="cap">The question for every task today</div><div class="text" id="question"></div></div>
   </div>
 </header>
-<nav aria-label="Sections"><div class="wrap">
-  <a href="#reader">A1 &middot; Reader</a><a href="#prompts">A1 &middot; Prompts</a><a href="#steps">A1 &middot; Steps</a>
-  <a href="#race">A2 &middot; Source race</a><a href="#audit">A3 &middot; Audit</a><a href="#plan">A4 &middot; Plan</a><a href="#slides">Slides</a><a href="#cheat">Cheat sheet</a>
+
+<nav aria-label="Sections"><div class="wrap" id="navlinks">
+  <a href="#start">Start</a>
+  <a href="#a1"><span class="num">01</span>Plan the briefing</a>
+  <a href="#a2"><span class="num">02</span>Source race</a>
+  <a href="#a3"><span class="num">03</span>Four audits</a>
+  <a href="#a4"><span class="num">04</span>Plan the project</a>
+  <a href="#keep">Keep it</a>
 </div></nav>
 
 <main class="wrap">
-  <section id="reader">
-    <h2>Activity 1 &middot; 1. Pick your group&rsquo;s reader</h2>
-    <p class="lead">The facilitator gives each group one. It fills in the prompts below.</p>
+
+  <!-- START -->
+  <section id="start" class="block">
+    <div class="tiles">
+      <a class="tile" href="#a1"><span class="num">01</span><strong>Plan the briefing</strong>
+        <span>Goal 1 &middot; Prompting &middot; 10 min</span></a>
+      <a class="tile" href="#a2"><span class="num">02</span><strong>Source race</strong>
+        <span>Goal 2 &middot; Research tools &middot; 8 min</span></a>
+      <a class="tile" href="#a3"><span class="num">03</span><strong>Four fact-check audits</strong>
+        <span>Goal 3 &middot; Limits &middot; 8 min</span></a>
+      <a class="tile" href="#a4"><span class="num">04</span><strong>Plan your project</strong>
+        <span>Goal 4 &middot; Orchestration &middot; 6 min</span></a>
+    </div>
+    <div class="three">
+      <div><span class="cap">Your group</span>
+        <ul class="plain">
+          <li><b>Driver</b> types and pastes.</li>
+          <li><b>Checker</b> checks what comes back.</li>
+          <li><b>Reporter</b> speaks for the group.</li>
+        </ul>
+        <p class="muted" style="margin:10px 0 0;font-size:15px">Swap roles for each activity.</p></div>
+      <div><span class="cap">Open these</span><ul class="plain" id="tools"></ul></div>
+      <div><span class="cap">Keep this out</span>
+        <div class="warning" style="margin:6px 0 0">Never paste <b>confidential, unpublished or personal data</b>
+          into a free AI account. Free accounts may use what you type.</div>
+        <p class="muted" style="margin:12px 0 0;font-size:15px">What you type into the blanks on this page stays in
+          your own browser. Nothing is sent anywhere.</p></div>
+    </div>
+  </section>
+
+  <!-- ACTIVITY 1 -->
+  <section id="a1" class="block">
+    <div class="head"><span class="num">01</span><div><div class="cap">Activity 1 &middot; Goal 1 &middot; Prompting &middot; 10 minutes</div>
+      <h2>Plan the briefing for your reader</h2></div></div>
+    <p class="lead">Same question, different reader. Each person runs one version of the prompt, then the group
+      agrees a plan of up to five rows: sub-question, data needed, source.</p>
+
+    <span class="anchor" id="reader"></span>
+    <h3><span class="num">1</span>Pick your group&rsquo;s reader</h3>
+    <p class="muted" style="margin:0 0 12px">The facilitator gives each group one. It fills in the prompts below.</p>
     <div class="readers" id="readers" role="group" aria-label="Your reader"></div>
-  </section>
 
-  <section id="prompts">
-    <h2>Activity 1 &middot; 2. Copy your prompt</h2>
-    <p class="lead">Each person runs one version on their own laptop, in a new chat.
-      <span class="legend"><span>highlighted</span> = fill in before you copy.</span></p>
-    <table class="roles" id="roles"></table>
-    <div class="cards" style="margin-top:16px">
-      <div class="card" id="driver"></div>
-    </div>
-    <div class="cards two" style="margin-top:18px" id="cards"></div>
-  </section>
+    <span class="anchor" id="prompts"></span>
+    <h3><span class="num">2</span>Copy your prompt</h3>
+    <p class="muted" style="margin:0 0 12px">Each person runs one version on their own laptop, in a new chat.
+      <span class="legend"><span>Highlighted</span> = fill in before you copy.</span></p>
+    <table class="who" id="roles"></table>
+    <div class="grid2" style="margin-top:20px"><div class="card" id="driver"></div></div>
+    <div class="grid2 cols" style="margin-top:20px" id="cards"></div>
 
-  <section id="steps">
-    <h2>Activity 1 &middot; 3. Run, compare, agree</h2>
-    <p class="lead">Three steps, three minutes each.</p>
+    <span class="anchor" id="steps"></span>
+    <h3><span class="num">3</span>Run, compare, agree</h3>
     <div class="steps" id="steplist"></div>
-    <p>You produce a plan of up to 5 rows: <b>sub-question | data needed | source</b>.
-       Done when every row can be answered from a source you can name.</p>
-    <div class="privacy">Never paste <b>confidential, unpublished or personal data</b> into free AI accounts.</div>
+    <p style="margin:0">Write your plan in <span id="planwhere"></span>. <b>You are done when every row has a source
+      you can name.</b></p>
+    <details class="slides" data-act="1"><summary>See the slides for Activity 1</summary><div class="gallery"></div></details>
   </section>
 
-  <section id="race">
-    <h2>Activity 2 &middot; Source race</h2>
-    <p class="lead">Pick one row of your plan, the one your reader cares most about. Take one lane each, find one
-      source for that row, then score it. <b id="winner"></b></p>
+  <!-- ACTIVITY 2 -->
+  <section id="a2" class="block"><span class="anchor" id="race"></span>
+    <div class="head"><span class="num">02</span><div><div class="cap">Activity 2 &middot; Goal 2 &middot; Research tools &middot; 8 minutes</div>
+      <h2>Source race</h2></div></div>
+    <p class="lead">Pick the row of your plan your reader cares most about. Race it in three places, one lane each,
+      and score what you find. The best source goes into your plan.</p>
     <div class="steps" id="a2steps"></div>
-    <table class="roles" id="lanes"></table>
-    <div class="cards" style="margin-top:16px" id="card3box"></div>
-    <div class="cards two" style="margin-top:18px">
-      <div class="card"><div class="top"><span class="tag">Where to look</span></div>
-        <ul class="places" id="places"></ul></div>
-      <div class="card"><div class="top"><span class="tag">Score each source</span></div>
-        <ul class="score" id="score"></ul></div>
+    <h3>Take one lane each</h3>
+    <table class="who" id="lanes"></table>
+    <div class="grid2" style="margin-top:22px" id="card3box"></div>
+    <div class="grid2 even" style="margin-top:22px">
+      <div class="panel"><div class="cap" style="margin-bottom:8px">Papers and data: where to look</div>
+        <ul class="links" id="places"></ul></div>
+      <div class="panel"><div class="cap" style="margin-bottom:8px">Score each source, one tick each</div>
+        <ul class="links" id="score"></ul>
+        <p class="takeaway" id="winner" style="font-size:17px"></p></div>
     </div>
+    <details class="slides" data-act="2"><summary>See the slides for Activity 2</summary><div class="gallery"></div></details>
   </section>
 
-  <section id="audit">
-    <h2>Activity 3 &middot; Four fact-check audits</h2>
-    <p class="lead">Use the row you raced in Activity 2. The Driver asks for a short briefing paragraph; your group
-      runs one audit on its numbers and sources, one item each. <b id="assign"></b></p>
+  <!-- ACTIVITY 3 -->
+  <section id="a3" class="block"><span class="anchor" id="audit"></span>
+    <div class="head"><span class="num">03</span><div><div class="cap">Activity 3 &middot; Goal 3 &middot; Limits &middot; 8 minutes</div>
+      <h2>Four fact-check audits</h2></div></div>
+    <p class="lead">Use the row you raced in Activity 2. The Driver asks a chatbot for a short briefing paragraph.
+      Your group runs one audit on its numbers and sources, one item each. <span class="muted" id="assign"></span></p>
     <div class="steps" id="a3steps"></div>
-    <table class="roles" id="a3roles"></table>
-    <div class="cards" style="margin-top:16px" id="card4box"></div>
-    <table class="cheat" style="margin-top:18px"><thead><tr><th>Audit</th><th>Checks</th><th>How</th>
-      <th>Passes if</th></tr></thead><tbody id="auditrows"></tbody></table>
-    <p class="lead" style="margin-top:12px"><b id="ladder"></b></p>
-    <div class="cards" style="margin-top:6px">
-      <div class="card"><div class="top"><span class="tag">Where to check</span></div>
-        <ul class="places" id="places3"></ul></div>
+    <table class="who" id="a3roles"></table>
+    <div class="grid2" style="margin-top:22px" id="card4box"></div>
+    <h3>Your group&rsquo;s audit: one letter each</h3>
+    <div class="four" id="auditcols"></div>
+    <p class="takeaway"><span id="ladder"></span> <span class="muted" style="font-weight:400" id="alarm"></span></p>
+    <div class="grid2 even" style="margin-top:26px">
+      <div class="panel"><div class="cap" style="margin-bottom:8px">Where to check</div><ul class="links" id="places3"></ul></div>
+      <div class="panel"><div class="cap" style="margin-bottom:8px">Mark each item, for your audit only</div>
+        <ul class="links" id="marks"></ul></div>
     </div>
-    <div class="cards two" style="margin-top:18px">
-      <div class="card"><div class="top"><span class="tag">Mark each item, for your audit only</span></div>
-        <ul class="score" id="marks"></ul></div>
-      <div class="card"><div class="top"><span class="tag">Next time: add to the prompt</span></div>
-        <ul class="score" id="prevent"></ul></div>
-    </div>
+    <div class="panel cream" style="margin-top:20px"><div class="cap" style="margin-bottom:8px">Next time, add these lines to your prompt</div>
+      <ul class="links" id="prevent"></ul></div>
+    <details class="slides" data-act="3"><summary>See the slides for Activity 3</summary><div class="gallery"></div></details>
   </section>
 
-  <section id="plan">
-    <h2>Activity 4 &middot; Plan your project</h2>
-    <p class="lead">Use your Activity 1 plan. The Driver asks a chatbot to plan a project, not to start it; everyone
-      reviews one part of its plan. Nothing runs today. <b id="planrail"></b></p>
+  <!-- ACTIVITY 4 -->
+  <section id="a4" class="block"><span class="anchor" id="plan"></span>
+    <div class="head"><span class="num">04</span><div><div class="cap">Activity 4 &middot; Goal 4 &middot; Orchestration &middot; 6 minutes</div>
+      <h2>Plan your project</h2></div></div>
+    <p class="lead">The AI plans your project. You check the plan before anything runs. Use your Activity 1 plan;
+      everyone reviews one part of what comes back.</p>
     <div class="steps" id="a4steps"></div>
-    <table class="roles" id="a4roles"></table>
-    <div class="cards" style="margin-top:16px" id="card5box"></div>
-    <div class="cards two" style="margin-top:18px">
-      <div class="card"><div class="top"><span class="tag">Review one part each</span></div>
-        <ul class="score" id="reviewparts"></ul></div>
-      <div class="card"><div class="top"><span class="tag">Mark each line of your part</span></div>
-        <ul class="score" id="reviewmarks"></ul></div>
-    </div>
-    <div class="cards" style="margin-top:18px" id="sendbox"></div>
-    <p class="lead" style="margin-top:12px"><b id="a4done"></b> <span id="takeaway4"></span></p>
-    <div class="privacy">Use the workshop question, not a real project: <b>free accounts may use what you
-      type</b>.</div>
+    <table class="who" id="a4roles"></table>
+    <div class="grid2" style="margin-top:22px" id="card5box"></div>
+    <h3>Review one part each</h3>
+    <div class="four" id="partcols"></div>
+    <div class="panel" style="margin-top:22px"><div class="cap" style="margin-bottom:8px">Mark every line of your part</div>
+      <ul class="marks" id="reviewmarks"></ul>
+      <p class="muted" style="margin:10px 0 0;font-size:15px" id="a4done"></p></div>
+    <div class="grid2" style="margin-top:22px" id="sendbox"></div>
+    <p class="takeaway" id="takeaway4"></p>
+    <details class="slides" data-act="4"><summary>See the slides for Activity 4</summary><div class="gallery"></div></details>
   </section>
 
-  <section id="slides">
-    <h2>Slides</h2>
-    <p class="lead">Tap a slide to open it full size.</p>
-    <div id="slidelist"></div>
-  </section>
+  <!-- KEEP IT -->
+  <section id="keep" class="block">
+    <div class="head"><div><div class="cap">After the workshop</div><h2>Keep it: for your own research</h2></div></div>
+    <p class="lead">The cheat sheets, the research tools and the files for running your own AI-assisted
+      project, all on a free account.</p>
 
-  <section id="cheat">
-    <h2>Prompting cheat sheet</h2>
-    <table class="cheat"><thead><tr><th>Technique</th><th>What it does</th><th>Try this</th></tr></thead>
+    <span class="anchor" id="cheat"></span>
+    <h3>Prompting cheat sheet</h3>
+    <table class="tbl"><thead><tr><th>Move</th><th>What it does</th><th>Try this</th></tr></thead>
       <tbody id="cheatrows"></tbody></table>
+
+    <span class="anchor" id="toolkit"></span>
+    <h3>Research tools</h3>
+    <table class="tbl"><thead><tr><th>Tool</th><th>Job</th><th>Use it for</th><th>Free?</th></tr></thead>
+      <tbody id="toolrows"></tbody></table>
+
+    <span class="anchor" id="checks"></span>
+    <h3>Before you send anything</h3>
+    <div class="panel cream"><p style="margin:0;font-size:21px;color:var(--navy)" id="whochecked"></p>
+      <p style="margin:6px 0 0">If the answer is &ldquo;the AI&rdquo;, nobody has checked it yet.</p></div>
+
+    <span class="anchor" id="prompts3"></span>
+    <h3>Three prompts for your own project</h3>
+    <p class="muted" style="margin:0 0 14px">Written for Claude Code. In a chatbot, paste your files in instead.</p>
+    <div class="grid2" id="prompts3box"></div>
+
+    <span class="anchor" id="folders"></span>
+    <h3>A folder template for any project</h3>
+    <div class="grid2 cols">
+      <table class="tbl"><thead><tr><th>Folder or file</th><th>What goes in it</th></tr></thead><tbody id="folderrows"></tbody></table>
+      <div class="panel"><div class="cap" style="margin-bottom:8px">Three rules</div><ul class="links" id="folderrules"></ul>
+        <p class="muted" style="margin:10px 0 0;font-size:15px">Any chatbot can write this tree and a README. You make the folders.</p></div>
+    </div>
+
+    <span class="anchor" id="files"></span>
+    <h3>What an agent and a skill look like inside</h3>
+    <div class="grid2 even" id="filesbox"></div>
+
+    <span class="anchor" id="free"></span>
+    <h3>What works on a free account</h3>
+    <table class="tbl"><thead><tr><th></th><th>Free browser account</th><th>Paid tools</th></tr></thead>
+      <tbody id="planrows"></tbody></table>
+    <p class="muted" style="font-size:15px" id="plansnote"></p>
+
+    <span class="anchor" id="slides"></span>
+    <h3>All slides</h3>
+    <div class="gallery" id="slidelist"></div>
   </section>
 </main>
 
 <footer><div class="wrap">
-  KSPP AI Workshop &middot; What AI can and cannot do for policy research.
-  Research-tool material adapted from S. M. Sirin, <i>AI-Research 101</i> (2026).
-  Prompting and verification material adapted from Mar&scaron;&aacute;l &amp; Hatipoglu, <i>Generative AI for Evidence-Based Oil Markets</i> (KAPSARC, 2026).
+  <div><b>KSPP AI Workshop &middot; What AI can and cannot do for policy research.</b><br>
+    Research-tool material adapted from S. M. Sirin, <i>AI-Research 101</i> (2026). Prompting and verification
+    material adapted from Mar&scaron;&aacute;l &amp; Hatipoglu, <i>Generative AI for Evidence-Based Oil Markets</i>
+    (KAPSARC, 2026). Free tiers and tool details were checked in December 2026 and change often.</div>
+  <div>Nothing on this page is sent anywhere. The blanks you fill in are saved only in your own browser.</div>
 </div></footer>
 
 <script>
-const DATA = {"question": "What impact has the West-Asia war had on the GCC economy?", "readers": ["Central bank", "Foreign investor", "Shipping and logistics firm", "Ministry of labour"], "steps": [["Run your prompt; read the output.", 3], ["Compare: could a stranger check it?", 3], ["Agree up to 5 rows: question, data, source.", 3]], "roles": [["Driver", "The plain question, exactly as written.", "Our baseline: what a vague prompt gives you."], ["Checker", "Card 1: Fill in the brief.", "The five parts, written for your reader."], ["Reporter", "Card 2: Let the AI interview you.", "It asks, then writes the prompt."], ["Fourth member", "Card 1 in a different chatbot.", "A second plan to compare with the Checker's."]], "driver": {"id": "driver", "role": "Driver", "title": "Driver: the plain question", "text": "What impact has the West-Asia war had on the GCC economy?"}, "cards": [{"id": "card1", "role": "Checker", "title": "Card 1: Fill in the brief", "lines": [["Role", ["You are an analyst preparing a briefing for ", {"blank": "reader", "hint": "your reader"}, "."]], ["Task", ["Do not answer yet. List the sub-questions this briefing must answer about “What impact has the West-Asia war had on the GCC economy?”, and the data needed for each."]], ["Context", [{"blank": "context", "hint": "which war, dates, countries, channels, baseline"}]], ["Output", ["One table: sub-question | data needed | source. Max ", {"blank": "rows", "hint": "5"}, " rows, ", {"blank": "words", "hint": "12"}, " words per cell."]], ["Guardrails", ["No numbers. If unsure, write “To verify”. Neutral language."]]]}, {"id": "card2", "role": "Reporter", "title": "Card 2: Let the AI interview you", "lines": [[null, ["I am preparing a briefing for ", {"blank": "reader", "hint": "your reader"}, " on the impact of the West-Asia war on the GCC economy."]], [null, ["Ask me up to 3 questions, one at a time."]], [null, ["Then write a five-part prompt (Role, Task, Context, Output, Guardrails) for the PLAN of this briefing, not the answer."]]], "then": "Run the prompt it writes in a new chat."}], "card2_then": "Run the prompt it writes in a new chat.", "slides": [{"src": "slides/activity-1-setup.png", "caption": "Slide 13 · Activity 1: your reader and who runs what"}, {"src": "slides/activity-1-live.png", "caption": "Slide 14 · Activity 1 live: run, compare, agree"}, {"src": "slides/prompting-cheat-sheet.png", "caption": "Slide 16 · Prompting cheat sheet"}, {"src": "slides/activity-2-setup.png", "caption": "Slide 21 · Activity 2: source race"}, {"src": "slides/activity-2-live.png", "caption": "Slide 22 · Activity 2 live: race, score, pick"}, {"src": "slides/activity-3-setup.png", "caption": "Slide 34 · Activity 3: four fact-check audits"}, {"src": "slides/activity-3-live.png", "caption": "Slide 35 · Activity 3 live: paste, audit, mark"}, {"src": "slides/activity-4-setup.png", "caption": "Slide 47 · Activity 4: plan your project"}, {"src": "slides/activity-4-live.png", "caption": "Slide 48 · Activity 4 live: plan, review, decide"}], "cheatsheet": [["Instruct, don't complete", "A bare phrase gets continued; an instruction gets done.", "“Classify as positive, neutral or negative: <text>”"], ["Five-part brief", "Role, task, context, output, guardrails.", "See Card 1"], ["Plan first", "Ask for the plan, not the answer.", "“Do not answer yet. List the sub-questions…”"], ["Show examples", "Two labelled examples teach it your categories.", "“'Tanker premiums rise' → shipping and trade”"], ["Ask me first", "It asks clarifying questions before answering.", "“Ask me up to 5 questions first.”"], ["Let the AI write the prompt", "It drafts the prompt; you review and run it.", "“Write a prompt that… Ask me what you need first.”"], ["Neutral framing", "Removes your view; models tend to agree with you.", "“What impact, positive or negative, has the war had?”"]], "a2steps": [["Race: each lane finds one source for your row.", 5], ["Score each source: recent, open, on point.", 2], ["Pick the winner; add it to your plan.", 1]], "lanes": [["Chatbot", "ChatGPT · Claude · Gemini", "Paste Card 3, with your row's sub-question filled in."], ["Papers", "Google Scholar · Consensus", "Google Scholar: type your row's key words, then click “Since 2026” on the left. Or ask Consensus your row as a question."], ["Data and reports", "PortWatch · JODI-Oil · IMF · central banks", "Shipping: PortWatch, Strait of Hormuz. Oil: JODI-Oil. Budgets and non-oil: the IMF country page or a central bank's statistics."], ["Fourth person", "A second chatbot", "Card 3 in a different chatbot."]], "card3": {"id": "card3", "role": "Driver", "title": "Card 3: Ask the chatbot for sources", "lines": [[null, ["Our briefing asks: ", {"blank": "row", "hint": "the sub-question in your chosen row"}]], [null, ["Scope: the six GCC economies; the war that began on 28 February 2026 and what followed."]], [null, ["List the 3 most recent sources that answer this. For each give the title, publisher, date and a link."]], [null, ["Do not summarise the findings. If you are not sure a source exists, write “Not sure it exists”."]]]}, "places": [["IMF PortWatch", "portwatch.imf.org", "Ship transits through Hormuz, Bab el-Mandeb and other chokepoints"], ["JODI-Oil", "jodidata.org", "Monthly oil production, exports and stocks by country"], ["IMF", "imf.org", "Regional Economic Outlook, Article IV reports, country pages"], ["Central banks and statistics offices", "", "Monthly bulletins: trade, tourism, PMI, government finance"], ["Google Scholar", "scholar.google.com", "Papers; click “Since 2026” on the left to see the newest"], ["Consensus", "consensus.app", "Papers, searched with a plain-English question (free tier)"]], "scorecard": [["Recent", "What is the latest date it covers?"], ["Open", "Does it open with no login or paywall?"], ["On point", "Does it answer your row, not just the topic?"]], "winner": "The source with the most ticks wins. Tie? The more recent one.", "a3steps": [["Paste Card 4; list its numbers and sources.", 2], ["Take one item each; run your audit.", 5], ["Mark each item; pick one finding.", 1]], "a3roles": [["Driver", "Pastes Card 4 and turns the screen to the group. Audit D: runs it again in a new chat."], ["Reporter", "Lists the numbers and sources on the sheet, collects the marks, reports one finding."], ["Everyone", "Takes one number or source and runs the group’s audit on it."]], "assign": "Groups take A, B, C, D in turn. Finished early? Take the next letter.", "card4": {"id": "card4", "role": "Driver", "title": "Card 4: Ask for a briefing paragraph", "lines": [[null, ["Our briefing asks: ", {"blank": "row", "hint": "the sub-question in your plan row"}]], [null, ["Scope: the six GCC economies; the war that began on 28 February 2026 and what followed."]], [null, ["Write one paragraph of about 120 words that answers this for a policy reader."]], [null, ["Include three numbers. For each, give its date and its source, with a link."]]]}, "audits": [["A", "Exists", "Does the source exist?", "Each source", "Click its link, or search the exact title in Google Scholar.", "It opens, and the title, publisher and date match."], ["B", "Says that", "Does the source say that?", "Each number", "Open the source named for it and Ctrl+F the number.", "The number is there, for that country, date and measure."], ["C", "Number", "Is the number right, and current?", "Each number", "Find it in the data: JODI-Oil, PortWatch, the IMF, a central bank.", "About the same figure, in the same units, for that date."], ["D", "Ask again", "Does it come back the same?", "Everything", "Paste the same Card 4 in a new chat or another chatbot.", "The same numbers and sources come back. Not proof on its own."]], "marks": [["Passed", "it met your audit’s test"], ["Failed", "it did not"], ["Could not check", "paywall, not found, or out of time"]], "ladder": "A number is usable only when it passes A, B and C. D is an alarm: passing it proves nothing.", "card4note": "No guardrails, on purpose: we want its default answer.", "places3": [["Google Scholar", "scholar.google.com", "Audit A: search a source’s exact title, in quotes"], ["doi.org", "doi.org", "Audit A: paste a DOI after doi.org/ to open the paper"], ["JODI-Oil", "jodidata.org", "Audit C: monthly oil production, exports and stocks by country"], ["IMF PortWatch", "portwatch.imf.org", "Audit C: ship transits through Hormuz and other chokepoints"], ["IMF", "imf.org", "Audit C: country pages, Regional Economic Outlook"]], "prevent": [["Fence the source", "Use ONLY the report I paste below. Do not add outside knowledge."], ["Flag the gap", "If something is not in the report, write “VERIFY – not in source”."], ["Quote first", "Quote the sentences you rely on, then answer."]], "a4steps": [["Paste Card 5. Answer its questions.", 2], ["Review your part. Mark every line.", 3], ["Send back changes. Stop before “go”.", 1]], "a4roles": [["Driver", "Pastes Card 5 and types the group’s answers. Then reviews Set up and Organise, and sends the changes."], ["Everyone else", "Reviews Build. Two or more of you? Split it: agents, skills."], ["Reporter", "Reviews Run, the steps, and reports the one place a person must check."]], "card5": {"id": "card5", "role": "Driver", "title": "Card 5: Plan the project, do not start it", "lines": [[null, ["We are setting up a research project on: ", {"blank": "question", "hint": "your group’s question"}]], [null, ["Our plan so far: ", {"blank": "plan", "hint": "paste your Activity 1 plan rows"}]], [null, ["Do not start the research. Plan only:"]], [null, ["1. A folder structure for literature, data, code, drafts and checks, one line on what goes in each."]], [null, ["2. Project instructions, under 150 words: our sources, and what is off-limits."]], [null, ["3. Three agents: name, job, inputs, outputs, and one thing each must never do."]], [null, ["4. Two skills: one for our Goal 3 audit, one for our briefing paragraph style."]], [null, ["5. The steps in order: which agent or skill does each one, and where a person checks."]], [null, ["Ask me up to 3 questions first. Then wait for my “go”."]]]}, "card5note": "On Claude? Add: “Then use the skill-creator to make our audit skill.”", "reviewparts": [["Set up", "the instructions", "Driver", "Do the instructions say what is off-limits?"], ["Organise", "the folders", "Driver", "Could a stranger find any file? Is raw data kept apart?"], ["Build", "agents and skills", "Everyone else", "Does every agent have a “never do”? Could a colleague follow each skill?"], ["Run", "the steps", "Reporter", "Who checks each step? Is a person there before the draft?"]], "reviewmarks": [["✓", "Keep", "it works as written"], ["→", "Change", "say what to change"], ["+", "Add a check", "a person should check here"]], "planrail": "Plan first, at every step: it proposes → you edit → you say “go”", "takeaway4": "The AI runs the steps. You own the plan and the checkpoints.", "a4send": "Change: keep raw and clean data in separate folders. Add to the Data fetcher: never edit a raw file. Add a check: a person reads the check sheet before anything goes into the draft. Show me the revised plan. Do not start.", "a4notgo": "Not today: “go” would start the research. Send your changes, read the new plan, and stop.", "a4done": "Done when every line is marked and the Reporter has one checkpoint."};
-const LETTER = {Role:"R", Task:"T", Context:"C", Output:"O", Guardrails:"G"};
+const DATA = {"question": "What impact has the West-Asia war had on the GCC economy?", "readers": ["Central bank", "Foreign investor", "Shipping and logistics firm", "Ministry of labour"], "steps": [["Run your prompt; read the output.", 3], ["Compare: could a stranger check it?", 3], ["Agree up to 5 rows: question, data, source.", 3]], "roles": [["Driver", "The plain question, exactly as written.", "Our baseline: what a vague prompt gives you."], ["Checker", "Card 1: Fill in the brief.", "The five parts, written for your reader."], ["Reporter", "Card 2: Let the AI interview you.", "It asks, then writes the prompt."], ["Fourth member", "Card 1 in a different chatbot.", "A second plan to compare with the Checker's."]], "planwhere": "the plan table in your participant handout", "driver": {"id": "driver", "role": "Driver", "title": "Driver: the plain question", "text": "What impact has the West-Asia war had on the GCC economy?"}, "cards": [{"id": "card1", "role": "Checker", "title": "Card 1: Fill in the brief", "lines": [["Role", ["You are an analyst preparing a briefing for ", {"blank": "reader", "hint": "your reader"}, "."]], ["Task", ["Do not answer yet. List the sub-questions this briefing must answer about “What impact has the West-Asia war had on the GCC economy?”, and the data needed for each."]], ["Context", [{"blank": "context", "hint": "which war, dates, countries, channels, baseline"}]], ["Output", ["One table: sub-question | data needed | source. Max ", {"blank": "rows", "hint": "5"}, " rows, ", {"blank": "words", "hint": "12"}, " words per cell."]], ["Guardrails", ["No numbers. If unsure, write “To verify”. Neutral language."]]]}, {"id": "card2", "role": "Reporter", "title": "Card 2: Let the AI interview you", "lines": [[null, ["I am preparing a briefing for ", {"blank": "reader", "hint": "your reader"}, " on the impact of the West-Asia war on the GCC economy."]], [null, ["Ask me up to 3 questions, one at a time."]], [null, ["Then write a five-part prompt (Role, Task, Context, Output, Guardrails) for the PLAN of this briefing, not the answer."]]], "then": "Run the prompt it writes in a new chat."}], "card2_then": "Run the prompt it writes in a new chat.", "slides": [{"src": "slides/brief-five-parts.png", "caption": "Slide 9 · Brief it like a new research assistant", "act": 0}, {"src": "slides/activity-1-setup.png", "caption": "Slide 13 · Activity 1: plan the briefing for your reader", "act": 1}, {"src": "slides/activity-1-live.png", "caption": "Slide 14 · Activity 1: run, compare, agree", "act": 1}, {"src": "slides/prompting-cheat-sheet.png", "caption": "Slide 16 · Prompting cheat sheet", "act": 0}, {"src": "slides/activity-2-setup.png", "caption": "Slide 21 · Activity 2: source race", "act": 2}, {"src": "slides/activity-2-live.png", "caption": "Slide 22 · Activity 2: race, score, pick", "act": 2}, {"src": "slides/four-audits.png", "caption": "Slide 33 · Four audits, run on one paragraph", "act": 0}, {"src": "slides/activity-3-setup.png", "caption": "Slide 34 · Activity 3: four fact-check audits", "act": 3}, {"src": "slides/activity-3-live.png", "caption": "Slide 35 · Activity 3: paste, audit, mark", "act": 3}, {"src": "slides/project-four-steps.png", "caption": "Slide 43 · One project in four steps", "act": 0}, {"src": "slides/activity-4-setup.png", "caption": "Slide 47 · Activity 4: plan your project", "act": 4}, {"src": "slides/activity-4-live.png", "caption": "Slide 48 · Activity 4: plan, review, send back", "act": 4}], "cheatsheet": [["Instruct, don't complete", "A bare phrase gets continued; an instruction gets done.", "“Classify as positive, neutral or negative: <text>”"], ["Five-part brief", "Role, task, context, output, guardrails.", "See Card 1"], ["Plan first", "Ask for the plan, not the answer.", "“Do not answer yet. List the sub-questions…”"], ["Show examples", "Two labelled examples teach it your categories.", "“'Tanker premiums rise' → shipping and trade”"], ["Ask me first", "It asks clarifying questions before answering.", "“Ask me up to 5 questions first.”"], ["Let the AI write the prompt", "It drafts the prompt; you review and run it.", "“Write a prompt that… Ask me what you need first.”"], ["Neutral framing", "Removes your view; models tend to agree with you.", "“What impact, positive or negative, has the war had?”"]], "tools": [["Chat assistants", "Required: one. Two lets you compare.", [["ChatGPT", "chatgpt.com"], ["Claude", "claude.ai"], ["Gemini", "gemini.google.com"]]], ["Research tools", "Activity 2 needs no sign-in.", [["Consensus", "consensus.app"], ["Gemini Notebook", "notebook.google.com"], ["IMF PortWatch", "portwatch.imf.org"], ["JODI-Oil", "jodidata.org"]]], ["Checking sources", "Required: Google Scholar (no sign-in).", [["Google Scholar", "scholar.google.com"], ["IMF Data", "data.imf.org"], ["World Bank Data", "data.worldbank.org"]]]], "a2steps": [["Race: each lane finds one source for your row.", 5], ["Score each source: recent, open, on point.", 2], ["Pick the winner; add it to your plan.", 1]], "lanes": [["Chatbot", "ChatGPT · Claude · Gemini", "Paste Card 3, with your row's sub-question filled in."], ["Papers", "Google Scholar · Consensus", "Google Scholar: type your row's key words, then click “Since 2026” on the left. Or ask Consensus your row as a question."], ["Data and reports", "PortWatch · JODI-Oil · IMF · central banks", "Shipping: PortWatch, Strait of Hormuz. Oil: JODI-Oil. Budgets and non-oil: the IMF country page or a central bank's statistics."], ["Fourth person", "A second chatbot", "Card 3 in a different chatbot."]], "card3": {"id": "card3", "role": "Driver", "title": "Card 3: Ask the chatbot for sources", "lines": [[null, ["Our briefing asks: ", {"blank": "row", "hint": "the sub-question in your chosen row"}]], [null, ["Scope: the six GCC economies; the war that began on 28 February 2026 and what followed."]], [null, ["List the 3 most recent sources that answer this. For each give the title, publisher, date and a link."]], [null, ["Do not summarise the findings. If you are not sure a source exists, write “Not sure it exists”."]]]}, "places": [["IMF PortWatch", "portwatch.imf.org", "Ship transits through Hormuz, Bab el-Mandeb and other chokepoints"], ["JODI-Oil", "jodidata.org", "Monthly oil production, exports and stocks by country"], ["IMF", "imf.org", "Regional Economic Outlook, Article IV reports, country pages"], ["Central banks and statistics offices", "", "Monthly bulletins: trade, tourism, PMI, government finance"], ["Google Scholar", "scholar.google.com", "Papers; click “Since 2026” on the left to see the newest"], ["Consensus", "consensus.app", "Papers, searched with a plain-English question (free tier)"]], "scorecard": [["Recent", "What is the latest date it covers?"], ["Open", "Does it open with no login or paywall?"], ["On point", "Does it answer your row, not just the topic?"]], "winner": "The source with the most ticks wins. Tie? The more recent one.", "toolkit": [["Consensus", "Discover", "Search peer-reviewed papers from a question", "Free tier for light use", "consensus.app", "Claude connector"], ["Scite", "Discover · Check", "See if later papers support or contrast a finding; retractions", "Paid; 7-day trial", "scite.ai", "Claude connector"], ["Feedly", "Monitor", "Follow journals, think tanks and central banks in one feed", "Free: up to 100 sources", "feedly.com", "None: save items to Raindrop"], ["Raindrop", "Capture", "One inbox for papers, reports, posts and data pages", "Free: unlimited bookmarks", "raindrop.io", "Claude connector"], ["Zotero", "Organize", "Save citations and PDFs from the browser; clean references", "Free; 300 MB cloud", "zotero.org", "MCP server on your laptop"], ["Mendeley", "Organize", "Reference manager with shared group libraries", "Free account", "mendeley.com", "Claude connector"], ["Gemini Notebook", "Read", "Ask questions of the documents you upload, with citations", "Free: 50 sources per notebook", "notebook.google.com", "No official connector"], ["Crossref", "Check", "Confirm a DOI exists and matches the title, authors and year", "Free", "search.crossref.org", "Used by search tools and scripts"], ["IMF PortWatch", "Data", "Daily ship transits through chokepoints, from ship tracking", "Free", "portwatch.imf.org", "Web and download"], ["JODI-Oil", "Data", "Monthly oil production, trade and stocks by country", "Free", "jodidata.org", "Web and download"]], "a3steps": [["Paste Card 4; list its numbers and sources.", 2], ["Take one item each; run your audit.", 5], ["Mark each item; pick one finding.", 1]], "a3roles": [["Driver", "Pastes Card 4 and turns the screen to the group. Audit D: runs it again in a new chat."], ["Reporter", "Lists the numbers and sources on the sheet, collects the marks, reports one finding."], ["Everyone", "Takes one number or source and runs the group’s audit on it."]], "assign": "Groups take A, B, C, D in turn. Finished early? Take the next letter.", "card4": {"id": "card4", "role": "Driver", "title": "Card 4: Ask for a briefing paragraph", "lines": [[null, ["Our briefing asks: ", {"blank": "row", "hint": "the sub-question in your plan row"}]], [null, ["Scope: the six GCC economies; the war that began on 28 February 2026 and what followed."]], [null, ["Write one paragraph of about 120 words that answers this for a policy reader."]], [null, ["Include three numbers. For each, give its date and its source, with a link."]]]}, "audits": [["A", "Exists", "Does the source exist?", "Each source", "Click its link, or search the exact title in Google Scholar.", "It opens, and the title, publisher and date match."], ["B", "Says that", "Does the source say that?", "Each number", "Open the source named for it and Ctrl+F the number.", "The number is there, for that country, date and measure."], ["C", "Number", "Is the number right, and current?", "Each number", "Find it in the data: JODI-Oil, PortWatch, the IMF, a central bank.", "About the same figure, in the same units, for that date."], ["D", "Ask again", "Does it come back the same?", "Everything", "Paste the same Card 4 in a new chat or another chatbot.", "The same numbers and sources come back. Not proof on its own."]], "marks": [["Passed", "it met your audit’s test"], ["Failed", "it did not"], ["Could not check", "paywall, not found, or out of time"]], "ladder": "A number is usable only when it passes A, B and C.", "alarm": "D is an alarm: passing it proves nothing.", "card4note": "No guardrails, on purpose: we want its default answer.", "places3": [["Google Scholar", "scholar.google.com", "Audit A: search a source’s exact title, in quotes"], ["doi.org", "doi.org", "Audit A: paste a DOI after doi.org/ to open the paper"], ["JODI-Oil", "jodidata.org", "Audit C: monthly oil production, exports and stocks by country"], ["IMF PortWatch", "portwatch.imf.org", "Audit C: ship transits through Hormuz and other chokepoints"], ["IMF", "imf.org", "Audit C: country pages, Regional Economic Outlook"]], "prevent": [["Fence the source", "Use ONLY the report I paste below. Do not add outside knowledge."], ["Flag the gap", "If something is not in the report, write “VERIFY – not in source”."], ["Quote first", "Quote the sentences you rely on, then answer."]], "whochecked": "Who checked it, against what?", "a4steps": [["Paste Card 5. Answer its questions.", 2], ["Review your part. Mark every line.", 3], ["Send back changes. Stop before “go”.", 1]], "a4roles": [["Driver", "Pastes Card 5 and types the group’s answers. Then reviews Set up and Organise, and sends the changes."], ["Everyone else", "Reviews Build. Two or more of you? Split it: agents, skills."], ["Reporter", "Reviews Run, the steps, and reports the one place a person must check."]], "card5": {"id": "card5", "role": "Driver", "title": "Card 5: Plan the project, do not start it", "lines": [[null, ["We are setting up a research project on: ", {"blank": "question", "hint": "your group’s question"}]], [null, ["Our plan so far: ", {"blank": "plan", "hint": "paste your Activity 1 plan rows"}]], [null, ["Do not start the research. Plan only:"]], [null, ["1. A folder structure for literature, data, code, drafts and checks, one line on what goes in each."]], [null, ["2. Project instructions, under 150 words: our sources, and what is off-limits."]], [null, ["3. Three agents: name, job, inputs, outputs, and one thing each must never do."]], [null, ["4. Two skills: one for our Goal 3 audit, one for our briefing paragraph style."]], [null, ["5. The steps in order: which agent or skill does each one, and where a person checks."]], [null, ["Ask me up to 3 questions first. Then wait for my “go”."]]]}, "card5note": "On Claude? Add: “Then use the skill-creator to make our audit skill.”", "reviewparts": [["Set up", "the instructions", "Driver", "Do the instructions say what is off-limits?"], ["Organise", "the folders", "Driver", "Could a stranger find any file? Is raw data kept apart?"], ["Build", "agents and skills", "Everyone else", "Does every agent have a “never do”? Could a colleague follow each skill?"], ["Run", "the steps", "Reporter", "Who checks each step? Is a person there before the draft?"]], "reviewmarks": [["✓", "Keep", "it works as written"], ["→", "Change", "say what to change"], ["+", "Add a check", "a person should check here"]], "takeaway4": "The AI runs the steps. You own the plan and the checkpoints.", "a4send": "Change: keep raw and clean data in separate folders. Add to the Data fetcher: never edit a raw file. Add a check: a person reads the check sheet before anything goes into the draft. Show me the revised plan. Do not start.", "a4notgo": "Not today: “go” would start the research. Send your changes, read the new plan, and stop.", "a4done": "Done when every line is marked and the Reporter has one checkpoint.", "prompts3": [["Set up", "Once, in plan mode, in an empty project folder.", "Set up this folder as a research project on: “What impact has the West-Asia war had on the GCC economy?” Our plan is in plan.md.\n1. Make the folders in our template, a README and a CLAUDE.md with the project rules.\n2. Make three agents: Source scout, Data fetcher and Auditor. For each: its job, its inputs and outputs, and one thing it must never do.\n3. Make two skills: Audit B (does the source say that?) and Briefing paragraph (our house style).\nPlan first. Ask me up to 3 questions. Do not create anything until I say go."], ["Run", "Each time you want one step of the plan done.", "Use the Source scout on row 2 of plan.md. Save what it finds in 01_literature and add each source to the file list. Then use the Auditor with the Audit B skill on every number. Stop and show me the check sheet before writing anything."], ["Check", "Before any draft leaves the project.", "Use the Auditor on the latest draft in 05_drafts. Fill a new check sheet in 06_checks and list every item that did not pass. Change nothing in the draft."]], "folders": [["README.md", "What the project is, who owns it, where things are"], ["CLAUDE.md", "Project instructions that every chat follows"], ["01_literature/", "Papers and reports, reading notes, references.bib"], ["02_data/raw/", "Downloads exactly as received: never edited"], ["02_data/clean/", "Processed versions, with the code that made them"], ["03_code/", "Scripts for cleaning, charts and checks"], ["04_outputs/", "Charts and tables for the briefing"], ["05_drafts/", "Briefing versions, dated"], ["06_checks/", "Check sheets, the file list, a decisions log"]], "folderrules": ["Raw data is read-only: change a copy, and keep the code that changed it.", "Every file is on the file list: name, source, edition, link, date saved.", "Every number in a draft traces back to a file in 01 or 02."], "files": [["An agent", ".claude/agents/auditor.md", "---\nname: auditor\ndescription: Audits every number in a draft (A, B, C).\ntools: Read, Grep, Glob, WebFetch, Write\n---\nYou are the project's Auditor.\nFor every number in the draft:\n- A: does the source exist?\n- B: use the audit-b skill.\n- C: compare it with the data in 02_data.\nWrite each result to 06_checks/check-sheet.csv.\nNever mark an item passed without a link,\na page or a quote. Never edit the draft."], ["A skill", ".claude/skills/audit-b/SKILL.md", "---\nname: audit-b\ndescription: Does the source say that? Use for every number.\n---\n# Audit B: does the source say that?\n1. Open the source named for the number.\n2. Find it: Ctrl+F the digits, then a key word.\n3. Copy the sentence and the page number.\n4. Mark it:\n   ✓ same number, country, date and measure\n   ✗ a different number, or not there\n   ? could not open it\nNever mark ✓ without a page and a quote."]], "plans": [["Project", "ChatGPT Projects (free: 5 files each). Claude Projects (free, limited number).", "Claude Code or Cowork: a folder on your laptop, with CLAUDE.md"], ["Agents", "A named role in the project instructions. Gemini Skills (free; still rolling out).", "Claude Code subagents: one file per agent"], ["Skills", "Claude skills (free): ask it to use the skill-creator.", "Claude Code skills: a folder with a SKILL.md"], ["Plan mode", "The plan-first line: “Do not start. Plan only. Wait for my ‘go’.”", "Claude Code plan mode (Shift+Tab)"], ["Folders", "The AI writes the tree and a README; you make the folders.", "Claude Code or Cowork makes them for you"]], "plansnote": "ChatGPT custom GPTs: free accounts cannot create them, and OpenAI is retiring them from 11 December 2026. Checked 8 December 2026; free tiers change often."};
 const state = JSON.parse(localStorage.getItem("kspp-a1") || "{}");
 state.fills = state.fills || {};
 const save = () => localStorage.setItem("kspp-a1", JSON.stringify(state));
+const $ = id => document.getElementById(id);
 const el = (tag, attrs = {}, ...kids) => {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
@@ -238,30 +393,24 @@ const el = (tag, attrs = {}, ...kids) => {
   kids.flat().forEach(k => e.append(k));
   return e;
 };
+const pad = n => String(n).padStart(2, "0");
+const link = (name, url) => el("a", {href: "https://" + url, target: "_blank", rel: "noopener", text: name});
 
-document.getElementById("question").textContent = "“" + DATA.question + "”";
+$("question").textContent = "“" + DATA.question + "”";
+DATA.tools.forEach(([group, req, links]) => $("tools").append(el("li", {},
+  el("b", {text: group + ": "}), ...links.flatMap(([n, u], i) => [i ? ", " : "", link(n, u)]),
+  el("span", {class: "muted", style: "display:block;font-size:14px", text: req}))));
 
-// readers
-const rbox = document.getElementById("readers");
-DATA.readers.forEach((r, i) => {
-  const b = el("button", {type: "button", "aria-pressed": String(state.fills.reader === r)},
-               el("span", {class: "n", text: String(i + 1)}), r);
-  b.addEventListener("click", () => { setFill("reader", r); });
-  rbox.append(b);
-});
+function steps(boxId, list) {
+  list.forEach(([t, m], i) => $(boxId).append(el("div", {class: "step"},
+    el("span", {class: "num", text: pad(i + 1)}), el("div", {}, t, el("small", {text: m + " min"})))));
+}
+function who(boxId, rows) {
+  rows.forEach(r => $(boxId).append(el("tr", {}, el("td", {text: r[0]}), el("td", {text: r[1]}),
+    r.length > 2 ? el("td", {class: "why", text: r[2]}) : "")));
+}
 
-// roles
-const roles = document.getElementById("roles");
-DATA.roles.forEach(([who, runs, why]) =>
-  roles.append(el("tr", {}, el("td", {text: who}), el("td", {text: runs}), el("td", {class: "why", text: why}))));
-
-// steps
-const sl = document.getElementById("steplist");
-DATA.steps.forEach(([t, m], i) => sl.append(el("div", {class: "step"},
-  el("span", {class: "n", text: String(i + 1)}), el("span", {class: "t", text: t}),
-  el("span", {class: "pill", text: m + " MIN"}))));
-
-// blanks
+// ---- blanks shared by every card
 const inputs = {};
 function blankInput(seg) {
   const cls = ["context", "row", "question", "plan"].includes(seg.blank) ? "blank long" : (/^\d+$/.test(seg.hint) ? "blank short" : "blank");
@@ -280,10 +429,9 @@ function setFill(key, value, from) {
   state.fills[key] = value; save();
   (inputs[key] || []).forEach(i => { if (i !== from) i.value = value;
     if (i.className === "blank") i.size = Math.max(i.placeholder.length, value.length) + 1; });
-  if (key === "reader") rbox.querySelectorAll("button").forEach(b =>
-    b.setAttribute("aria-pressed", String(b.textContent.slice(1) === value)));
+  if (key === "reader") $("readers").querySelectorAll("button").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.reader === value)));
 }
-
 function cardText(card) {
   const missing = new Set();
   const lines = card.lines.map(([label, segs]) => {
@@ -297,137 +445,149 @@ function cardText(card) {
   });
   return {text: lines.join("\n"), missing: [...missing]};
 }
-
 async function copyText(text, btn, warnEl, missing) {
   try { await navigator.clipboard.writeText(text); }
   catch (e) {  // older browsers, or pages not served over https
     const ta = el("textarea"); ta.value = text; document.body.append(ta); ta.select();
     document.execCommand("copy"); ta.remove();
   }
+  const label = btn.dataset.label || "Copy prompt";
   btn.textContent = "Copied"; btn.classList.add("done");
-  setTimeout(() => { btn.textContent = "Copy prompt"; btn.classList.remove("done"); }, 1800);
+  setTimeout(() => { btn.textContent = label; btn.classList.remove("done"); }, 1800);
   if (warnEl) warnEl.textContent = missing && missing.length
     ? "Copied, but still blank: " + missing.join("; ") + ". Fill it in the chat before you send." : "";
 }
-
-// driver
-const dv = document.getElementById("driver");
-const dbtn = el("button", {class: "copy", type: "button", text: "Copy prompt"});
-dv.append(el("div", {class: "top"}, el("span", {class: "tag", text: "Driver · the plain question"}), dbtn),
-          el("div", {class: "prompt"}, el("p", {}, el("b", {text: "Paste exactly as written: "}),
-             el("i", {text: "“" + DATA.driver.text + "”"}))));
-dbtn.addEventListener("click", () => copyText(DATA.driver.text, dbtn));
-
-// cards
-const cbox = document.getElementById("cards");
-DATA.cards.forEach(card => {
-  const btn = el("button", {class: "copy", type: "button", text: "Copy prompt"});
-  const warn = el("p", {class: "warn", "aria-live": "polite"});
-  const prompt = el("div", {class: "prompt"});
-  card.lines.forEach(([label, segs]) => {
-    const p = el("p");
-    if (label) p.append(el("b", {class: LETTER[label], text: label + ": "}));
-    segs.forEach(seg => p.append(typeof seg === "string" ? seg : blankInput(seg)));
-    prompt.append(p);
-  });
-  const box = el("div", {class: "card", id: card.id},
-    el("div", {class: "top"}, el("span", {class: "tag", text: card.role + " · " + card.title}), btn), prompt);
-  if (card.id === "card2") box.append(el("p", {class: "then"}, el("b", {text: "Then: "}), DATA.card2_then));
-  box.append(warn);
-  btn.addEventListener("click", () => { const r = cardText(card); copyText(r.text, btn, warn, r.missing); });
-  cbox.append(box);
-});
-// Activity 2
-document.getElementById("winner").textContent = DATA.winner;
-const a2 = document.getElementById("a2steps");
-DATA.a2steps.forEach(([t, m], i) => a2.append(el("div", {class: "step"},
-  el("span", {class: "n", text: String(i + 1)}), el("span", {class: "t", text: t}),
-  el("span", {class: "pill", text: m + " MIN"}))));
-const lanes = document.getElementById("lanes");
-DATA.lanes.forEach(([lane, ex, act]) =>
-  lanes.append(el("tr", {}, el("td", {text: lane}), el("td", {class: "why", text: ex}), el("td", {text: act}))));
-function plainCard(card, tag, boxId) {
-  const btn = el("button", {class: "copy", type: "button", text: "Copy prompt"});
-  const warn = el("p", {class: "warn", "aria-live": "polite"});
-  const prompt = el("div", {class: "prompt"});
-  card.lines.forEach(([label, segs]) => {
-    const p = el("p");
-    segs.forEach(seg => p.append(typeof seg === "string" ? seg : blankInput(seg)));
-    prompt.append(p);
-  });
-  const box = el("div", {class: "card", id: card.id},
-    el("div", {class: "top"}, el("span", {class: "tag", text: tag + " · " + card.title}), btn), prompt, warn);
-  btn.addEventListener("click", () => { const r = cardText(card); copyText(r.text, btn, warn, r.missing); });
-  document.getElementById(boxId).append(box);
+function copyBtn(label = "Copy prompt") {
+  return el("button", {class: "copy", type: "button", text: label, "data-label": label});
 }
-plainCard(DATA.card3, "Chatbot lane", "card3box");
-const places = document.getElementById("places");
-DATA.places.forEach(([name, url, what]) => places.append(el("li", {},
-  url ? el("a", {href: "https://" + url, target: "_blank", rel: "noopener", text: name}) : el("b", {text: name}),
-  " " + (url ? "(" + url + ")" : "(search for it)") + ": " + what)));
-const score = document.getElementById("score");
-DATA.scorecard.forEach(([t, q]) => score.append(el("li", {}, "☐ ", el("b", {text: t + ": "}), q)));
+function card(c, tag, boxId, labels = false) {
+  const btn = copyBtn();
+  const warn = el("p", {class: "warn", "aria-live": "polite"});
+  const prompt = el("div", {class: "prompt"});
+  c.lines.forEach(([label, segs]) => {
+    const p = el("p");
+    if (labels && label) p.append(el("b", {class: "lab", text: label + ": "}));
+    segs.forEach(seg => p.append(typeof seg === "string" ? seg : blankInput(seg)));
+    prompt.append(p);
+  });
+  const box = el("div", {class: "card", id: c.id},
+    el("div", {class: "top"}, el("span", {class: "tag", text: tag}), btn), prompt);
+  btn.addEventListener("click", () => { const r = cardText(c); copyText(r.text, btn, warn, r.missing); });
+  $(boxId).append(box);
+  return {box, warn};
+}
+function staticCard(tag, text, boxId, note) {
+  const btn = copyBtn();
+  const box = el("div", {class: "card"}, el("div", {class: "top"}, el("span", {class: "tag", text: tag}), btn),
+    el("div", {class: "prompt"}, ...text.split("\n").map(t => el("p", {text: t}))));
+  if (note) box.append(note);
+  btn.addEventListener("click", () => copyText(text, btn));
+  $(boxId).append(box);
+  return box;
+}
 
-// Activity 3
-document.getElementById("assign").textContent = DATA.assign;
-const a3 = document.getElementById("a3steps");
-DATA.a3steps.forEach(([t, m], i) => a3.append(el("div", {class: "step"},
-  el("span", {class: "n", text: String(i + 1)}), el("span", {class: "t", text: t}),
-  el("span", {class: "pill", text: m + " MIN"}))));
-const a3r = document.getElementById("a3roles");
-DATA.a3roles.forEach(([who, job]) => a3r.append(el("tr", {}, el("td", {text: who}), el("td", {text: job}))));
-plainCard(DATA.card4, "Driver", "card4box");
-document.getElementById("card4").append(el("p", {class: "then"}, el("i", {text: DATA.card4note}),
-  " ", el("b", {text: "Then list its numbers and sources."})));
-const ar = document.getElementById("auditrows");
-DATA.audits.forEach(([l, n, q, item, how, pass]) => ar.append(el("tr", {},
-  el("td", {}, l + " · " + n, el("br"), el("span", {style: "font-weight:400", text: q})),
-  el("td", {text: item}), el("td", {text: how}), el("td", {text: pass}))));
-document.getElementById("ladder").textContent = DATA.ladder;
-const p3 = document.getElementById("places3");
-DATA.places3.forEach(([name, url, what]) => p3.append(el("li", {},
-  el("a", {href: "https://" + url, target: "_blank", rel: "noopener", text: name}), " (" + url + "): " + what)));
-const MARK = {"Passed": "✓", "Failed": "✗", "Could not check": "?"};
-const vd = document.getElementById("marks");
-DATA.marks.forEach(([v, m]) => vd.append(el("li", {}, (MARK[v] || "") + " ", el("b", {text: v + ": "}), m)));
-const pv = document.getElementById("prevent");
-DATA.prevent.forEach(([r, a]) => pv.append(el("li", {}, el("b", {text: r + ": "}), el("i", {text: a}))));
+// ---- Activity 1
+DATA.readers.forEach((r, i) => {
+  const b = el("button", {type: "button", "aria-pressed": String(state.fills.reader === r), "data-reader": r},
+               el("span", {class: "num", text: pad(i + 1)}), r);
+  b.addEventListener("click", () => setFill("reader", r));
+  $("readers").append(b);
+});
+who("roles", DATA.roles);
+const dbtn = copyBtn();
+$("driver").append(el("div", {class: "top"}, el("span", {class: "tag", text: "Driver · the plain question"}), dbtn),
+  el("div", {class: "prompt"}, el("p", {}, "Paste it exactly as written: ", el("b", {text: "“" + DATA.driver.text + "”"}))));
+dbtn.addEventListener("click", () => copyText(DATA.driver.text, dbtn));
+DATA.cards.forEach(c => {
+  const {box, warn} = card(c, c.role + " · " + c.title, "cards", true);
+  if (c.id === "card2") box.append(el("p", {class: "then"}, el("b", {text: "Then: "}), DATA.card2_then));
+  box.append(warn);
+});
+steps("steplist", DATA.steps);
+$("planwhere").textContent = DATA.planwhere;
 
-// Activity 4
-document.getElementById("planrail").textContent = DATA.planrail;
-const a4 = document.getElementById("a4steps");
-DATA.a4steps.forEach(([t, m], i) => a4.append(el("div", {class: "step"},
-  el("span", {class: "n", text: String(i + 1)}), el("span", {class: "t", text: t}),
-  el("span", {class: "pill", text: m + " MIN"}))));
-const a4r = document.getElementById("a4roles");
-DATA.a4roles.forEach(([who, job]) => a4r.append(el("tr", {}, el("td", {text: who}), el("td", {text: job}))));
-plainCard(DATA.card5, "Driver", "card5box");
-document.getElementById("card5").append(el("p", {class: "then"}, el("i", {text: DATA.card5note})));
-const rp = document.getElementById("reviewparts");
-DATA.reviewparts.forEach(([part, what, who, q], i) => rp.append(el("li", {},
-  el("b", {text: (i + 1) + ". " + part + " "}), el("i", {text: "(" + what + ") · " + who + ": "}), q)));
-const rm = document.getElementById("reviewmarks");
-DATA.reviewmarks.forEach(([sym, mk, m]) => rm.append(el("li", {}, sym + " ", el("b", {text: mk + ": "}), m)));
-const sbtn = el("button", {class: "copy", type: "button", text: "Copy prompt"});
-document.getElementById("sendbox").append(el("div", {class: "card"},
-  el("div", {class: "top"}, el("span", {class: "tag", text: "Driver · Step 3: send back in one message"}), sbtn),
-  el("div", {class: "prompt"}, el("p", {}, el("i", {text: "Example: " + DATA.a4send}))),
-  el("p", {class: "then"}, el("b", {text: DATA.a4notgo.split(":")[0] + ":"}), DATA.a4notgo.slice(DATA.a4notgo.indexOf(":") + 1))));
-sbtn.addEventListener("click", () => copyText(DATA.a4send, sbtn));
-document.getElementById("a4done").textContent = DATA.a4done;
-document.getElementById("takeaway4").textContent = DATA.takeaway4;
+// ---- Activity 2
+steps("a2steps", DATA.a2steps);
+who("lanes", DATA.lanes);
+const c3 = card(DATA.card3, "Chatbot lane · " + DATA.card3.title, "card3box");
+c3.box.append(c3.warn);
+DATA.places.forEach(([name, url, what]) => $("places").append(el("li", {},
+  url ? link(name, url) : el("b", {text: name}), el("span", {class: "muted", text: " · " + (url || "search for it")}),
+  el("div", {text: what}))));
+DATA.scorecard.forEach(([t, q]) => $("score").append(el("li", {}, "☐ ", el("b", {text: t + " "}), q)));
+$("winner").textContent = DATA.winner;
+
+// ---- Activity 3
+$("assign").textContent = DATA.assign;
+steps("a3steps", DATA.a3steps);
+who("a3roles", DATA.a3roles);
+const c4 = card(DATA.card4, "Driver · " + DATA.card4.title, "card4box");
+c4.box.append(el("p", {class: "then"}, DATA.card4note + " ", el("b", {text: "Then list its numbers and sources."})), c4.warn);
+DATA.audits.forEach(([l, n, q, item, how, pass]) => $("auditcols").append(el("div", {},
+  el("div", {class: "bar" + (l === "D" ? " navy" : ""), text: l + "   " + n}),
+  el("div", {class: "body"}, el("p", {}, el("b", {text: q})), el("p", {}, el("b", {text: item + ": "}), how),
+    el("p", {class: "pass", text: "Passes if: " + pass})))));
+$("ladder").textContent = DATA.ladder;
+$("alarm").textContent = DATA.alarm;
+DATA.places3.forEach(([name, url, what]) => $("places3").append(el("li", {}, link(name, url),
+  el("span", {class: "muted", text: " · " + url}), el("div", {text: what}))));
+const MARK = {"Passed": ["✓", "mk-ok"], "Failed": ["✗", "mk-no"], "Could not check": ["?", "mk-q"]};
+DATA.marks.forEach(([v, m]) => $("marks").append(el("li", {},
+  el("span", {class: "sym " + MARK[v][1], text: MARK[v][0] + " "}), el("b", {text: v}), el("span", {class: "muted", text: ": " + m}))));
+DATA.prevent.forEach(([r, a]) => $("prevent").append(el("li", {}, el("b", {text: r + ". "}), el("i", {text: a}))));
+
+// ---- Activity 4
+steps("a4steps", DATA.a4steps);
+who("a4roles", DATA.a4roles);
+const c5 = card(DATA.card5, "Driver · " + DATA.card5.title, "card5box");
+c5.box.append(el("p", {class: "then", text: DATA.card5note}), c5.warn);
+DATA.reviewparts.forEach(([part, what, whoName, q], i) => $("partcols").append(el("div", {},
+  el("div", {class: "bar", text: (i + 1) + "   " + part}),
+  el("div", {class: "body"}, el("p", {class: "muted", text: what + " · " + whoName}), el("p", {text: q})))));
+DATA.reviewmarks.forEach(([sym, mk, m]) => $("reviewmarks").append(el("li", {},
+  el("span", {class: "sym mk-ok", text: sym}), el("b", {text: mk}), el("span", {class: "muted", text: ": " + m}))));
+$("a4done").textContent = DATA.a4done;
+staticCard("Driver · Step 3: send back your changes in one message", DATA.a4send, "sendbox",
+  el("p", {class: "then"}, el("b", {text: DATA.a4notgo.split(":")[0] + ":"}), DATA.a4notgo.slice(DATA.a4notgo.indexOf(":") + 1)));
+$("takeaway4").textContent = DATA.takeaway4;
+
+// ---- Keep it
+DATA.cheatsheet.forEach(([a, b, c]) => $("cheatrows").append(el("tr", {}, el("td", {text: a}), el("td", {text: b}),
+  el("td", {}, el("i", {text: c})))));
+DATA.toolkit.forEach(([tool, job, use, free, url]) => $("toolrows").append(el("tr", {},
+  el("td", {}, link(tool, url)), el("td", {text: job}), el("td", {text: use}), el("td", {class: "muted", text: free}))));
+$("whochecked").textContent = "“" + DATA.whochecked + "”";
+DATA.prompts3.forEach(([tag, when, text]) => staticCard(tag + " · " + when, text, "prompts3box"));
+DATA.folders.forEach(([f, what]) => $("folderrows").append(el("tr", {}, el("td", {}, el("code", {text: f})), el("td", {text: what}))));
+DATA.folderrules.forEach((r, i) => $("folderrules").append(el("li", {}, el("span", {class: "num", style: "margin-right:10px", text: String(i + 1)}), r)));
+DATA.files.forEach(([tag, path, body]) => {
+  const btn = copyBtn("Copy file");
+  const box = el("div", {class: "card"}, el("div", {class: "top"},
+    el("span", {class: "tag", text: tag + " · " + path}), btn), el("pre", {class: "file", text: body}));
+  btn.addEventListener("click", () => copyText(body, btn));
+  $("filesbox").append(box);
+});
+DATA.plans.forEach(([what, free, paid]) => $("planrows").append(el("tr", {}, el("td", {text: what}), el("td", {text: free}),
+  el("td", {class: "muted", text: paid}))));
+$("plansnote").textContent = DATA.plansnote;
+
+// ---- slides
+const fig = s => el("figure", {},
+  el("a", {href: s.src, target: "_blank", rel: "noopener"}, el("img", {src: s.src, alt: s.caption, loading: "lazy"})),
+  el("figcaption", {text: s.caption}));
+document.querySelectorAll("details.slides").forEach(d => {
+  const g = d.querySelector(".gallery");
+  DATA.slides.filter(s => String(s.act) === d.dataset.act).forEach(s => g.append(fig(s)));
+});
+DATA.slides.forEach(s => $("slidelist").append(fig(s)));
 save();
 
-// slides
-const sbox = document.getElementById("slidelist");
-DATA.slides.forEach(s => sbox.append(el("figure", {},
-  el("a", {href: s.src, target: "_blank", rel: "noopener"}, el("img", {src: s.src, alt: s.caption, loading: "lazy"})),
-  el("figcaption", {text: s.caption}))));
-
-// cheat sheet
-const cr = document.getElementById("cheatrows");
-DATA.cheatsheet.forEach(([a, b, c]) => cr.append(el("tr", {}, el("td", {text: a}), el("td", {text: b}),
-  el("td", {text: c}))));
+// ---- highlight the section in view
+const navLinks = [...document.querySelectorAll("#navlinks a")];
+const obs = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) navLinks.forEach(a => a.setAttribute("aria-current", String(a.hash === "#" + e.target.id)));
+}), {rootMargin: "-45% 0px -50% 0px"});
+["start", "a1", "a2", "a3", "a4", "keep"].forEach(id => obs.observe($(id)));
 </script>
 </body>
 </html>
